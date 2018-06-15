@@ -8,7 +8,9 @@ The job of the VaspParser is to convert VASP files to Aiida data nodes, where bo
 
 **Remark 1:** The VaspParser could be generalised by allowing not only VASP files as input, but also Aiida nodes.
 
-The 'quantities' are pairs of a 'label' or 'ID' and its value.
+**Remark 2:** The 'quantities' are pairs of a 'label' or 'ID' and its value.
+
+**Definition 1:** In order for the VaspParser to identify and assign quantities correctly their 'labels' or 'IDs' must be unique (see Example 2). 
 
 The actual conversion of abstract quantities to VASP files/Aiida nodes or VASP files/Aiida nodes to abstract quantities will be done by dedicated FileParsers. A FileParser consists of the following things.
 
@@ -22,12 +24,15 @@ The actual conversion of abstract quantities to VASP files/Aiida nodes or VASP f
 
 The FileParsers will be a bit more generic than the VaspParser itself in the sense, that they are able to parse both directions. The intention for this is making them reusable for tasks outside the VaspParser like e.g. writing input files, for which it should also be possible to instantiate them without a VaspParser.
 
-**Remark 2:** The specification for a quantity is an entry in a dictionary with the quantity's label as key and a dictionary as value. It is required for the VaspParser to setup its 'ParsableQuantities'. The value dictionary can currently contain the following keywords:
-
+**Remark 3:** The specification for a quantity is an entry in a dictionary with the quantity's label as key and a dictionary as value. It is required for the VaspParser to setup its 'ParsableQuantities'. The value dictionary can currently contain the following keywords:
+- 'inputs': a list of 'labels' for quantities that are serve as input for parsing this quantity.
+- 'parser': a list of 'labels' for FileParsers that are required for parsing this quantity. 'parsers' is a relict of a previous version of the VaspParser and at the moment takes more the role of 'files' from which this quantity can be parsed. If the naming convention is taken seriously, this would not be required anymore and should be moved to the specification of a FileParser.
+- 'nodeName': the name of the node this quantity should be attached to. For consistency this should be renamed to 'node_name' or something similar in the future.
+- 'prerequisites': a list of 'labels' for quantities without which parsing the current quantity will fail. It has some overlap with 'inputs' but is more strict. Might be unnecessary.
 - 'alternatives': a list of 'labels' for equivalent quantities. (OPTIONAL)
-- 'is_alternative': a label for another quantity this quantity is alternative to. (OPTIONAL)
+- 'is_alternative': a label for another quantity this quantity is an alternative to. (OPTIONAL)
 
-**Remark 2:**
+**Remark 4:**
 Here are some remarks about the current implementation as in the parsevasp branch, which is a bit ahead of the current develop branch:
 - The naming for all of the above described things could be reconsidered, because it is technically not only a FileParser anymore and 'parse_file' might parse an Aiida node instead.
 - The `__init__` method will delegate all of it's `KWARGS` to other init methods by using the `delegate_with_kwargs` decorator. This allows them to be initialised with a VASP file or an Aiida data node.
@@ -64,8 +69,6 @@ Then the structure of the parsing process will be:
 - Decide which quantities to request and add to an Aiida node based on user input, defaults and available 'ParsableQuantities'.
 - Get all the quantities from the FileParsers and assign them to the corresponding node. 
 - Add the 'output_nodes' to the VaspCalculation.
-
-**Definition 1:** In order for the VaspParser to identify and assign quantities correctly their 'labels' or 'IDs' must be unique (see Example 2). 
 
 **Remark 3:**
 Here are some remarks regarding the current implementation:
