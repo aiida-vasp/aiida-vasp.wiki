@@ -22,10 +22,10 @@ The actual conversion of abstract quantities to VASP files/Aiida nodes or VASP f
 - A method to fill 'parsed_data'
 - A method to write a VASP file
 
-The FileParsers will be a bit more generic than the VaspParser itself in the sense, that they are able to parse both directions. The intention for this is making them reusable for tasks outside the VaspParser like e.g. writing input files, for which it should also be possible to instantiate them without a VaspParser.
+The FileParsers will be a bit more generic than the VaspParser itself in the sense, that they are able to parse both directions. The intention for this is making them reusable for tasks outside the VaspParser like e.g. writing input files or in the VaspImmigrant, for which it should also be possible to instantiate them without a VaspParser.
 
 **Remark 3:** The specification for a quantity is an entry in a dictionary with the quantity's label as key and a dictionary as value. It is required for the VaspParser to setup its 'ParsableQuantities'. The value dictionary can currently contain the following keywords:
-- 'inputs': a list of 'labels' for quantities that are serve as input for parsing this quantity.
+- 'inputs': a list of 'labels' for quantities that serve as input for parsing this quantity.
 - 'parser': a list of 'labels' for FileParsers that are required for parsing this quantity. 'parsers' is a relict of a previous version of the VaspParser and at the moment takes more the role of 'files' from which this quantity can be parsed. If the naming convention is taken seriously, this would not be required anymore and should be moved to the specification of a FileParser.
 - 'nodeName': the name of the node this quantity should be attached to. For consistency this should be renamed to 'node_name' or something similar in the future.
 - 'prerequisites': a list of 'labels' for quantities without which parsing the current quantity will fail. It has some overlap with 'inputs' but is more strict. Might be unnecessary.
