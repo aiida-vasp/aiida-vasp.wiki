@@ -70,7 +70,7 @@ Then the structure of the parsing process will be:
 - Get all the quantities from the FileParsers and assign them to the corresponding node. 
 - Add the 'output_nodes' to the VaspCalculation.
 
-**Remark 3:**
+**Remark 5:**
 Here are some remarks regarding the current implementation:
 - Currently the VaspParser will load one set of FileParsers from the file_parser_definitions. This could be optimised by letting it load only FileParsers for files that actually have been retrieved. This would significantly simplify the setup of the 'ParsableQuantities', because checking whether all required files have been retrieved would be unnecessary.
 - When Setting up the 'ParsableQuantities' the VaspParser will decide whether this quantity is a node based on whether the quantities 'label' and 'nodeName' are the same. This is a relict of a previous version of the FileParser and should be changed as soon as possible. Better would be to check, whether 'nodeName' is in 'LINKNAME_DICT' where the latter at the moment is the specifications for the Aiida nodes the VaspParser can create.
