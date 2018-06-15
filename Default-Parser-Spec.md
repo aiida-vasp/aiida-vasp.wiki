@@ -44,3 +44,17 @@ The `VaspParser` must be inherited from `aiida.parsers.Parser`. Currently It doe
 ## Efficiency
 * When a quantity can be parsed from multiple output files, the default parser should always choose the most robust to parse file by default, if still multiple are possible, the smallest in size and then the most efficient to parse. The default must be overridable on a per `VaspCalculation` basis or in a custom parser
 * Within the constraints given by the user the default parser must try to avoid long term storage of large output files
+
+# Current implementation
+The current implementation meets the requirements as defined above in the following ways:
+
+## Extensibility
+
+### Separate file parsers
+The `VaspParser` does not contain any file parsing capabilities directly. Instead that functionality is split off into separate classes, one per output file type. These classes reside in the `aiida_vasp.io` module.
+
+### File parser interface
+
+### Example file parser
+
+### Adding and registering a file parser
