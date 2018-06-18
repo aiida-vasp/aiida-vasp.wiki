@@ -76,23 +76,34 @@ ExampleFileParser(BaseFileParser):
         'item1': { 
             # This quantity will be parsed first and made available in time if possible
             'inputs': ['required_quantity'],  
-            # During setup the VaspParser will check, whether ExampleFile has been retrieved
-            # and initialise the corresponding parser, if this quantity is requested by 
-            # setting any of the 'parser_settings['add_OutputNode'] = True'.
+            # During setup the VaspParser will check, whether ExampleFile has been
+            # retrieved and initialise the corresponding parser, if this quantity is 
+            # requested by setting any of the 'parser_settings['add_OutputNode'] = True'.
             'parsers': ['ExampleFile'], 
             # The quantity will be added to the 'output_examples' output node
             'nodeName': ['examples'], 
-            # This prohibits the parser from trying to parse item1 without ``required_quantity``
+            # This prohibits the parser from trying to parse item1 without the
+            # ``required_quantity``.
             'prerequisites: ['required_quantity'],  
             # (Optional) If a quantity can be parsed from more than one file, a list of 
             # alternative quantities can be provided here.
             'alternatives': ['alternative_quantity1', ... ] 
-            # (Optional) If this quantity is an alternative to another_quantity set this flag.
-            # The VaspParser will automatically add this quantity to another_quantities alternatives.
+            # (Optional) If this quantity is an alternative to another_quantity set this
+            # flag. The VaspParser will automatically add this quantity to 
+            # ``another_quantities`` alternatives.
             'is_alternative': another_quantity 
         }
         'item2': {
             'inputs': [],
+            'parsers': ['ExampleFile'],
+            'nodeName': ['examples'],
+            'prerequisites': [],
+        },
+        # An example for a quantity representing an ``output_node``, that should be attached 
+        # to the VaspCalculation. At the moment quantities with ``name`` == ``nodeName`` are
+        # considered as representing output_nodes.
+        'examples': {
+            'inputs': [item1, item2],
             'parsers': ['ExampleFile'],
             'nodeName': ['examples'],
             'prerequisites': [],
@@ -104,15 +115,25 @@ ExampleFileParser(BaseFileParser):
         self.init_with_kwargs(**kwargs)
 
     def _parse_file(self, inputs):
-        example_file = py.path.local(self._data_obj.path)  # self._data_obj will be set during init.
+
+        # self._data_obj will be set during init.
+        example_file = py.path.local(self._data_obj.path) 
+ 
         data = example_file.read()
-        item1 = int(re.findall(r'item1 is: (\d+)', data)[0]) * inputs['required_quantity']  # extract item 1
-        item2 = [int(i) for i in re.findall(r'item2: (\d+)', data)]  # extract list of item2
-        output_node = get_data_class('parameter')(dict={  # construct ParameterData node
+
+        # extract item 1
+        item1 = int(re.findall(r'item1 is: (\d+)', data)[0]) * inputs['required_quantity']
+        # extract list of item2 
+        item2 = [int(i) for i in re.findall(r'item2: (\d+)', data)]  
+
+        # construct ParameterData node
+        output_node = get_data_class('parameter')(dict={ 
             'item1': item1,
             'item2': item2
             }
-        return {'examples': output_node}  # each of the ``nodeName``s from above must be a key in the returned dict
+
+        # each of the ``PARSABLE_ITEMS``s from above must be a key in the returned dict
+        return {'examples': output_node}  
 ```
 If the `write()` method of the `ExampleFileParser` should be used and the `ExampleFileParser` has been initialised with Aiida data other than `SingleFileData`, `_init_with_data()` and `_parsed_obj` have to be overridden as well.  
 
