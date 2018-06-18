@@ -99,9 +99,9 @@ ExampleFileParser(BaseFileParser):
             'nodeName': ['examples'],
             'prerequisites': [],
         },
-        # An example for a quantity representing an ``output_node``, that should be attached 
-        # to the VaspCalculation. At the moment quantities with ``name`` == ``nodeName`` are
-        # considered as representing output_nodes.
+        # An example for a quantity representing an ``output_node``, that should be 
+        # attached to the VaspCalculation. At the moment quantities with ``name`` == 
+        # ``nodeName`` are considered as representing output_nodes.
         'examples': {
             'inputs': [item1, item2],
             'parsers': ['ExampleFile'],
