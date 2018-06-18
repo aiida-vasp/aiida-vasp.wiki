@@ -152,3 +152,6 @@ Some quantities can be parsed from more than one output file and the `VaspParser
 - Requiring that the names of quantities are unique, so that the `VaspParser` can easily decide which out of all available quantities to parse, if a quantity from a specific file is requested. A proposed naming convention would be `fileName_quantity`.
 - Defining one of the equivalent quantities as the main quantity by setting the `'alternatives'` list in the definition of that quantity. The `VaspParser` then checks which of all of the alternative quantities can be parsed based on the available files. This is intended as a flexible way of assigning a priority to each individual quantity.
 - Quantities that are an alternative to another quantity can be marked as such by setting `'is_alternative': another_quantity` in the definition of a quantity. The quantity will then be automatically added to another_quantiies `'alternatives'` list. If another_quantity does not exist, a dummy quantity will be created, that can not be parsed. This is intended as a way to update the priority order of a certain quantity without modifying the source code of the originally defining file parser for another_quantity.
+
+## Customisability
+
