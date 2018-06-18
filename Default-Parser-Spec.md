@@ -146,3 +146,8 @@ File Parsers can be added or replaced at runtime by using the interface `VaspPar
 where `file_name` is the name of the output file this parser is supposed to be operating on and `parser_definition` must contain the following keys:
 - `parser_cls` the reference for the file parser class that the `VaspParser` should instantiate.
 - `is_critical` bool that controls whether the parsing should be aborted with an error message if the file corresponding to the file parser has not been retrieved. 
+
+### Dealing with equivalent quantities
+Some quantities can be parsed from more than one output file and the `VaspParser` will have to decide on which quantity to parse based on user input and priorities. In order to keep the process of adding and replacing file parsers as well as quantities simple the priority system must be flexible. This is achieved by 
+- Requiring that the names of quantities are unique, so that the `VaspParser` can easily decide which out of all available quantities to parse, if a quantity from a specific file is requested. A proposed naming convention would be `fileName_quantity`.
+- Defining one of the equivalent quantities as the main quantity by setting the `'alternatives'` list in the definition of that quantity. The `VaspParser` then checks which of all of the alternative quantities can be parsed based on the available files. This is intended as a flexible way of assigning a priority to each individual quantity.
