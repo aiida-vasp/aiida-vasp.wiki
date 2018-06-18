@@ -62,50 +62,50 @@ In order to keep the `VaspParser` and the file parsers separated, the following 
 ### Example file parser
 The intention of the `BaseFileParser` class as base class for file parsers is to allow implementing a new file parser with as little work as possible. Below is an example for a minimal setup. The two important things that have to be overridden are what quantities can be parsed by the `ExampleFileParser.PARSABLE_ITEMS` and how those quantities will be parsed from the file by `ExampleFileParser.parse_file()`.
 ```
-    import re
+import re
 
-    import py
+import py
 
-    from aiida_vasp.utils.aiida_utils import get_data_class
-    from aiida_vasp.io.parser import BaseFileParser
+from aiida_vasp.utils.aiida_utils import get_data_class
+from aiida_vasp.io.parser import BaseFileParser
 
-    ExampleFileParser(BaseFileParser):
+ExampleFileParser(BaseFileParser):
 
-        PARSABLE_ITEMS = {
-            'item1': { # The name of a quantity. It should be unique among all of the FileParsers.
-                'inputs': ['required_quantity'],  # This quantity will be parsed first and made available in time if possible
-                'parsers': ['ExampleFile'], # During setup the VaspParser will check, whether ExampleFile has been retrieved
-                ## and initialise the corresponding parser, if this quantity is requested by setting any of the
-                ## 'parser_settings['add_OutputNode'] = True'
-                'nodeName': ['examples'],  # The quantity will be added to the 'output_examples' output node
-                'prerequisites: ['required_quantity'],  # This prohibits the parser from trying to parse item1 without ``required_quantity``
-                'alternatives': ['alternative_quantity1', ... ] # Optional. If a quantity can be parsed from more than
-                ## one file, a list of alternative quantities can be provided here.
-                'is_alternative': another_quantity # Optional. If this quantity is an alternative to another_quantity
-                ## set this flag. The VaspParser will automatically add this quantity to another_quantities alternatives.
-            }
-            'item2': {
-                'inputs': [],
-                'parsers': ['ExampleFile'],
-                'nodeName': ['examples'],
-                'prerequisites': [],
-            }
+    PARSABLE_ITEMS = {
+        'item1': { # The name of a quantity. It should be unique among all of the FileParsers.
+            'inputs': ['required_quantity'],  # This quantity will be parsed first and made available in time if possible
+            'parsers': ['ExampleFile'], # During setup the VaspParser will check, whether ExampleFile has been retrieved
+            ## and initialise the corresponding parser, if this quantity is requested by setting any of the
+            ## 'parser_settings['add_OutputNode'] = True'
+            'nodeName': ['examples'],  # The quantity will be added to the 'output_examples' output node
+            'prerequisites: ['required_quantity'],  # This prohibits the parser from trying to parse item1 without ``required_quantity``
+            'alternatives': ['alternative_quantity1', ... ] # Optional. If a quantity can be parsed from more than
+            ## one file, a list of alternative quantities can be provided here.
+            'is_alternative': another_quantity # Optional. If this quantity is an alternative to another_quantity
+            ## set this flag. The VaspParser will automatically add this quantity to another_quantities alternatives.
         }
+        'item2': {
+            'inputs': [],
+            'parsers': ['ExampleFile'],
+            'nodeName': ['examples'],
+            'prerequisites': [],
+        }
+    }
 
-        def __init__(self, *args, **kwargs):
-            super(ExampleFileParser, self).__init__(*args, **kwargs)
-            self.init_with_kwargs(**kwargs)
+    def __init__(self, *args, **kwargs):
+        super(ExampleFileParser, self).__init__(*args, **kwargs)
+        self.init_with_kwargs(**kwargs)
 
-        def _parse_file(self, inputs):
-            example_file = py.path.local(self._data_obj.path)  # self._data_obj will be set during init.
-            data = example_file.read()
-            item1 = int(re.findall(r'item1 is: (\d+)', data)[0]) * inputs['required_quantity']  # extract item 1
-            item2 = [int(i) for i in re.findall(r'item2: (\d+)', data)]  # extract list of item2
-            output_node = get_data_class('parameter')(dict={  # construct ParameterData node
-                'item1': item1,
-                'item2': item2
+    def _parse_file(self, inputs):
+        example_file = py.path.local(self._data_obj.path)  # self._data_obj will be set during init.
+        data = example_file.read()
+        item1 = int(re.findall(r'item1 is: (\d+)', data)[0]) * inputs['required_quantity']  # extract item 1
+        item2 = [int(i) for i in re.findall(r'item2: (\d+)', data)]  # extract list of item2
+        output_node = get_data_class('parameter')(dict={  # construct ParameterData node
+            'item1': item1,
+            'item2': item2
             }
-            return {'examples': output_node}  # each of the ``nodeName``s from above must be a key in the returned dict
+        return {'examples': output_node}  # each of the ``nodeName``s from above must be a key in the returned dict
 ```
 If the `write()` method of the `ExampleFileParser` should be used and the `ExampleFileParser` has been initialised with Aiida data other than `SingleFileData`, `_init_with_data()` and `_parsed_obj` have to be overridden as well.  
 
