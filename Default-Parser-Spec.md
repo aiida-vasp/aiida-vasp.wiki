@@ -54,10 +54,14 @@ The current implementation meets the requirements as defined above in the follow
 The `VaspParser` does not contain any file parsing capabilities directly. Instead that functionality is split off into separate classes, one per output file type. These classes reside in the `aiida_vasp.io` module.
 
 ### File parser interface
-In order to keep the `VaspParser` and the file parsers separated, the following three items are required as interface for parsing quantities:
+In order to keep the `VaspParser` and the file parsers separated, the following items are required as interface for parsing quantities:
 - `FileParser.PARSABLE_ITEMS`: a static dictionary with definitions for the quantities this file parser can parse. It will be gathered by the `VaspParser`.
+- `FileParser.get_quantity(quantity, inputs)`: a method that can be subscribed to `VaspParser.get_quantity`.
 - `VaspParser.get_quantity(quantity, inputs)`: a method with `@delegate` decorator to which the file parsers can subscribe. The `VaspParser` will call this method, when it wants to parse a quantity. All file parsers check, whether they can parse this quantity and if so return it. If none of the subscribed file parsers returns anything, the body of this method is called.
 - `VaspParser.get_inputs(quantity)`: a method that can be called by the file parsers in order to obtain another quantity that would be required for parsing without interacting with the corresponding other file parser directly.
+
+The file parsers side of the interface can be inherited from `io.parser.BaseFileParser`, which provides a `get_quantity` method and takes care of adding it to the `VaspParser`s delegate.
+
 
 ### Example file parser
 The intention of the `BaseFileParser` class as base class for file parsers is to allow implementing a new file parser with as little work as possible. Below is an example for a minimal setup. The two important things that have to be overridden are what quantities can be parsed by the `ExampleFileParser.PARSABLE_ITEMS` and how those quantities will be parsed from the file by `ExampleFileParser.parse_file()`.
