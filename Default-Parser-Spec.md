@@ -54,7 +54,63 @@ The current implementation meets the requirements as defined above in the follow
 The `VaspParser` does not contain any file parsing capabilities directly. Instead that functionality is split off into separate classes, one per output file type. These classes reside in the `aiida_vasp.io` module.
 
 ### File parser interface
+In order to keep the `VaspParser` and the file parsers separated, the following three items are required as interface for parsing quantities:
+- `FileParser.PARSABLE_ITEMS`: a static dictionary with definitions for the quantities this file parser can parse. It will be gathered by the `VaspParser`.
+- `VaspParser.get_quantity(quantity, inputs)`: a method with `@delegate` decorator to which the file parsers can subscribe. The `VaspParser` will call this method, when it wants to parse a quantity. All file parsers check, whether they can parse this quantity and if so return it. If none of the subscribed file parsers returns anything, the body of this method is called.
+- `VaspParser.get_inputs(quantity)`: a method that can be called by the file parsers in order to obtain another quantity that would be required for parsing without interacting with the corresponding other file parser directly.
 
 ### Example file parser
+The intention of the `BaseFileParser` class as base class for file parsers is to allow implementing a new file parser with as little work as possible. Below is an example for a minimal setup. The two important things that have to be overridden are what quantities can be parsed by the `ExampleFileParser.PARSABLE_ITEMS` and how those quantities will be parsed from the file by `ExampleFileParser.parse_file()`.
+```
+    import re
+
+    import py
+
+    from aiida_vasp.utils.aiida_utils import get_data_class
+    from aiida_vasp.io.parser import BaseFileParser
+
+    ExampleFileParser(BaseFileParser):
+
+        PARSABLE_ITEMS = {
+            'item1': { # The name of a quantity. It should be unique among all of the FileParsers.
+                'inputs': ['required_quantity'],  # This quantity will be parsed first and made available in time if possible
+                'parsers': ['ExampleFile'], # During setup the VaspParser will check, whether ExampleFile has been retrieved
+                ## and initialise the corresponding parser, if this quantity is requested by setting any of the
+                ## 'parser_settings['add_OutputNode'] = True'
+                'nodeName': ['examples'],  # The quantity will be added to the 'output_examples' output node
+                'prerequisites: ['required_quantity'],  # This prohibits the parser from trying to parse item1 without ``required_quantity``
+                'alternatives': ['alternative_quantity1', ... ] # Optional. If a quantity can be parsed from more than
+                ## one file, a list of alternative quantities can be provided here.
+                'is_alternative': another_quantity # Optional. If this quantity is an alternative to another_quantity
+                ## set this flag. The VaspParser will automatically add this quantity to another_quantities alternatives.
+            }
+            'item2': {
+                'inputs': [],
+                'parsers': ['ExampleFile'],
+                'nodeName': ['examples'],
+                'prerequisites': [],
+            }
+        }
+
+        def __init__(self, *args, **kwargs):
+            super(ExampleFileParser, self).__init__(*args, **kwargs)
+            self.init_with_kwargs(**kwargs)
+
+        def _parse_file(self, inputs):
+            example_file = py.path.local(self._data_obj.path)  # self._data_obj will be set during init.
+            data = example_file.read()
+            item1 = int(re.findall(r'item1 is: (\d+)', data)[0]) * inputs['required_quantity']  # extract item 1
+            item2 = [int(i) for i in re.findall(r'item2: (\d+)', data)]  # extract list of item2
+            output_node = get_data_class('parameter')(dict={  # construct ParameterData node
+                'item1': item1,
+                'item2': item2
+            }
+            return {'examples': output_node}  # each of the ``nodeName``s from above must be a key in the returned dict
+```
+If the `write()` method of the `ExampleFileParser` should be used and the `ExampleFileParser` has been initialised with Aiida data other than `SingleFileData`, `_init_with_data()` and `_parsed_obj` have to be overridden as well.  
 
 ### Adding and registering a file parser
+File Parsers can be added or replaced at runtime by using the interface `VaspParser.add_file_parser(file_name, parser_definition)`,
+where `file_name` is the name of the output file this parser is supposed to be operating on and `parser_definition` must contain the following keys:
+- `parser_cls` the reference for the file parser class that the `VaspParser` should instantiate.
+- `is_critical` bool that controls whether the parsing should be aborted with an error message if the file corresponding to the file parser has not been retrieved. 
