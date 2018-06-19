@@ -155,3 +155,50 @@ Some quantities can be parsed from more than one output file and the `VaspParser
 
 ## Customisability
 
+### Output nodes
+Which output nodes will be added to the `VaspCalculation` can be controlled by setting `'add_<nodeName>': True` in the 'parser_settings' card of `VaspCalculation.settings`. By default 'structure' and 'parameters' will be added. 
+
+### Required output files
+Which output files are required/optional can be controlled by the 'is_critical' flag in `parser.file_parser_definitions`. If a file marked as 'is_critical' parsing will be aborted with `success = False`.
+
+### Set of file parsers
+Which set of file parsers will be loaded from 'parsers.file_parser_definitions' can be controlled by 'file_parser_set' in 'parser_settings'.
+
+### file from which a quantity will be parsed
+In case that a quantity can be parsed from more than one output file currently the quantity with the 'alternatives' attribute will be chosen. This implicitly determines from which file it will be parsed. If the main quantity can not be parsed, the next in the 'alternatives' list will be checked.
+
+For overriding this default either the file parser containing the main quantity has to be replaced or the main quantity has to be overridden by `VaspParser.add_parsable_quantity(...)`.
+
+## Compatibility
+
+### With other plugins
+
+The `VaspParser` does currently conform with the names and general content of output nodes as defined in `VaspParser.LINKNAME_DICT` with exception of `output_parameters`. 
+
+# ToDo list
+
+The following issues will have to be addressed in order to bring the `VaspParser` closer to meeting all of the requirements.
+
+### Separate output nodes from quantities
+In the current implementation output nodes are quantities, for which `quantity.name == quantity.nodeName`. But actually output nodes are similar to output files in the sense that they can contain one or more quantities. Separating output nodes from quantities will improve the `VaspParser` in the following ways:
+- the code determining whether a quantity is an output node becomes obsolete improving readability and extensibility.
+- the quantities that will be assigned to an output node could be customised. Right now this is only possible for the
+'output_parameters' node.
+
+A suggested first step to separate output nodes and quantities would be to turn the `VaspParser.LINKNAME_DICT` into `VaspParser.output_node_definitions` and then check whether `quantity.nodeName` is in that dictionary in order to determine whether that quantity should be attached to that output node.
+
+### Implement a way to control the storage behaviour of output files
+
+The requirement of Within the constraints given by the user trying to avoid long term storage of large output files is currently not met.
+
+### Add `_init_with_vasp_parser` to the `BaseFileParser`
+
+Registering the file parser to the `VaspParser` is currently done within the `BaseFileParser.__init__`. This could be moved to a new method `_init_with_vasp_parser` that will be called by `init_with_kwargs`. `init_with_kwargs` could than be moved to `BaseFileParser.__init__` which will allow inheriting from `BaseFileParser` without specifying an `__init__` improving the `VaspParser`s extensibility. 
+
+### Check compatibility with other plugins
+In order to make the `VaspParser` compatible with other plugins, the content of 'output_parameters' should be checked and adjusted accordingly. 
+
+### Implement a special output node for warnings regarding known VASP failures
+
+### Improve the interface for what quantities should be parsed
+The current implementation only allows to control which quantities will be parsed by means of `VaspParser.add_parsable_quantity`, 'VaspParser.add_quantity_to_parse' and `VaspParser.add_file_parser`. In order to fulfil the requirements, there should be a way to do by e.g. providing a list of quantities in the 'parser_settings'.
