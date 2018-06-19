@@ -164,7 +164,7 @@ Which output files are required/optional can be controlled by the 'is_critical' 
 ### Set of file parsers
 Which set of file parsers will be loaded from 'parsers.file_parser_definitions' can be controlled by 'file_parser_set' in 'parser_settings'.
 
-### file from which a quantity will be parsed
+### Output file from which a quantity will be parsed
 In case that a quantity can be parsed from more than one output file currently the quantity with the 'alternatives' attribute will be chosen. This implicitly determines from which file it will be parsed. If the main quantity can not be parsed, the next in the 'alternatives' list will be checked.
 
 For overriding this default either the file parser containing the main quantity has to be replaced or the main quantity has to be overridden by `VaspParser.add_parsable_quantity(...)`.
@@ -174,6 +174,11 @@ For overriding this default either the file parser containing the main quantity 
 ### With other plugins
 
 The `VaspParser` does currently conform with the names and general content of output nodes as defined in `VaspParser.LINKNAME_DICT` with exception of `output_parameters`. 
+
+## Efficiency
+
+### Priority of quantities 
+If a quantity can be parsed from more than one file, all of the equivalent quantities will be ordered by `'alternatives'` list on the main quantity. This list should reflect above mentioned criteria like robustness, size, efficiency to parse.
 
 # ToDo list
 
