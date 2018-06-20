@@ -4,26 +4,56 @@ This document describes the class which inspects a finished VaspCalculation and 
 
 This document is meant as a base for discussing design changes, and is supposed to be updated along with changes on the implementation level.
 
+## Purpose of this document (proposed change)
+This document describes the class which inspects a finished VaspCalculation, hereafter `vasp.vasp` and aims to provide end user level digested information about its results. This happens by parsing the files found in the retrieved folder (output link name: `retrieved`). VASP typically records the properties it calculates in one or more output files.
+
+This document is meant as a base for discussing design changes, and is supposed to be updated along with changes on the implementation level.
+
 ## Terminology
 * parser: A `aiida.parser.Parser` instance, which is intended to parse a finished `Calculation` node
 * file parser: Any code entity designed to be called by the `VaspParser` through a common interface in order to parse quantities from an output file
 * output file: Any file written or modified by VASP during the course of a simulation run
 * quantity: A physical quantity which describes the system simulated using VASP. The goal of running VASP is always to calculate one or more quantities. VASP typically records the quantities it calculates in one or more output files
 
+## Terminology (proposed change)
+* file parser: Any code entity designed to be called by the `VaspParser` through a common interface, or directly in order to parse quantities from an output or input file
+* output file: Any file written or modified by VASP during the course of a simulation run
+* input file: Any file used as an input to VASP
+* quantity: A quantity which describes a physical property, or collection of it of a system simulated using VASP. 
+
+## Working principle of the parser (proposed change)
+After obtaining the output files of VASP it will proceed to create database records of user requested quantities and attach them (through the existing `aiida.parsers.Parser` machinery) as output links to the calculation.
+
 ## Names
 The default parser should be called `VaspParser`, it must be loadable using the AiiDA factory as follows: `ParserFactory(vasp.vasp)`.
+
+## Names (proposed change)
+The default parser is called `VaspParser`. It must be loadable by the AiiDA `ParserFactory` as follows: `ParserFactory(vasp.vasp)`.
 
 ## Inheritance
 The `VaspParser` must be inherited from `aiida.parsers.Parser`. Currently It does so via `aiida_vasp.parsers.base.BaseParser`, which abstracts away some of the obvious tasks any custom parser would probably wish to do as well.
 
+## Inheritance (proposed change)
+The `VaspParser` must be inherited from `aiida.parsers.Parser`. It does so via `aiida_vasp.parsers.base.BaseParser`, which abstracts away some of the common tasks parsers perform.
+
+
 # Requirements
 ## Correctness
 * In no way shall the default parser falsify or fabricate results
-* The default parser will always strife to present results in an inambiguous fashion
+* The default parser will always strife to present results in an unambiguous fashion
 
-## Extensibility
+## Correctness (proposed change)
+* In no way shall the default parser falsify or fabricate results
+* The default parser will always strife to present results in an unambiguous fashion
+* Metadata should be preserved if present.
+
+## Extendability
 * It must be possible to add parsing capability for additional VASP output files or quantities from files already being parsed without touching the `VaspParser` classes source code. If at all possible without touching the file in which it is defined. Reason: low barrier to entry for contributors, avoid VCS conflicts.
  - Currently this is achieved by splitting off file parsers into separate classes and recording the file parsers and the quantities they can parse in a place outside of the `VaspParser` class.
+
+## Extendability (proposed change)
+* It must be possible to add parsing capability for output files or quantities without touching the `VaspParser` classes source code. The file in which it is defined should not be part of the modification. This ensures low entry barrier for contributors and remedies common VCS conflicts.
+ - Currently this is achieved by splitting the file parsers into separate classes and registering the file parsers which quantities they parse outside of the `VaspParser` class.
 
 ## Customizability
 * It must be possible to pass metadata to the `VaspCalculation`, which will control the parser in the following ways:
@@ -33,17 +63,31 @@ The `VaspParser` must be inherited from `aiida.parsers.Parser`. Currently It doe
  - This metadata shall be given as a dictionary in the `settings` input of the `VaspCalculation`.
 * It must be easy to write another custom parser (by subclassing or by adhering to a method interface), which benefits from the existing file parsers.
 
+## Customizability (proposed change)
+* It must be possible to pass details to the `VaspCalculation`, which will control the parser in the following ways:
+ - Instruct the parser which output files are required and optional
+ - Record which quantities are required and optional. And from that conclude which output files are needed. For required quantities the parser shall fail if the output files are missing.
+ - Instruct to parse quantities from another output file than the default one if need be or if the user insists
+ - The details shall be given as `parser_settings` dictionary in the `settings` input of the `VaspCalculation`.
+* It must be easy to write custom parser (by subclassing or by adhering to a method interface), which benefits from the existing file parsers.
+
 ## Compatibility
 
 ### With other plugins
 * The default parser should wherever appropriate stick to the conventions set by the AiiDA-Quantumespresso  plugin in terms of names, content and type of output nodes.
 
+### With other plugins (proposed change)
+* The default parser should wherever appropriate stick to the conventions set by the AiiDA-Quantumespresso plugin in terms of names, content and type of output nodes. If not, a coordinated effort should be pursued in order to synchronize further development. 
+
 ### With BaseRestartWorkChain
-* The default parser should record warnings about known types of VASP faillures in a special output node, analogous to the QE plugin, such that (future) error handlers can decide on a restart strategy.
+* The default parser should record warnings about known types of VASP failures in a special output node, analogous to the QE plugin, such that (future) error handlers can decide on a restart strategy.
+
+### With BaseRestartWorkChain (proposed change)
+* The default parser should record warnings about known types of VASP failures in a special output node, analogous to the QE plugin, such that (future) error handlers can decide on a restart or exit strategy. Constant monitoring of warnings and errors are also necessary in order to avoid excessive and unnecessary usage of computational resources.
 
 ## Efficiency
-* When a quantity can be parsed from multiple output files, the default parser should always choose the most robust to parse file by default, if still multiple are possible, the smallest in size and then the most efficient to parse. The default must be overridable on a per `VaspCalculation` basis or in a custom parser
-* Within the constraints given by the user the default parser must try to avoid long term storage of large output files
+* When a quantity can be parsed from multiple output files, the default parser should always choose the most robust path by default. If multiples are possible, the smallest in size should be prioritized, then the most efficient (a measure is pending). The default must be overridable on a per `VaspCalculation` basis or in a custom parser
+* Within the constraints given by the user the default parser must always try to avoid storage of large output files.
 
 # Current implementation
 The current implementation meets the requirements as defined above in the following ways:
