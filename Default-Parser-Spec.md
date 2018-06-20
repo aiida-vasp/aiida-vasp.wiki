@@ -25,15 +25,9 @@ This document is meant as a base for discussing design changes, and is supposed 
 After obtaining the output files of VASP it will proceed to create database records of user requested quantities and attach them (through the existing `aiida.parsers.Parser` machinery) as output links to the calculation.
 
 ## Names
-The default parser should be called `VaspParser`, it must be loadable using the AiiDA factory as follows: `ParserFactory(vasp.vasp)`.
-
-## Names (proposed change)
-The default parser is called `VaspParser`. It must be loadable by the AiiDA `ParserFactory` as follows: `ParserFactory(vasp.vasp)`.
+The default parser is called `VaspParser`. It must be loadable by the AiiDA `ParserFactory` as follows: `ParserFactory('vasp.vasp')`.
 
 ## Inheritance
-The `VaspParser` must be inherited from `aiida.parsers.Parser`. Currently It does so via `aiida_vasp.parsers.base.BaseParser`, which abstracts away some of the obvious tasks any custom parser would probably wish to do as well.
-
-## Inheritance (proposed change)
 The `VaspParser` must be inherited from `aiida.parsers.Parser`. It does so via `aiida_vasp.parsers.base.BaseParser`, which abstracts away some of the common tasks parsers perform.
 
 
@@ -46,6 +40,7 @@ The `VaspParser` must be inherited from `aiida.parsers.Parser`. It does so via `
 * In no way shall the default parser falsify or fabricate results
 * The default parser will always strife to present results in an unambiguous fashion
 * Metadata should be preserved if present.
+ - TODO: give an example for metadata (For new devs who don't know EMMC)
 
 ## Extendability
 * It must be possible to add parsing capability for additional VASP output files or quantities from files already being parsed without touching the `VaspParser` classes source code. If at all possible without touching the file in which it is defined. Reason: low barrier to entry for contributors, avoid VCS conflicts.
