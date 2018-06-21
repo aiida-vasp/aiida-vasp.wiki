@@ -36,7 +36,7 @@ The `VaspParser` must be inherited from `aiida.parsers.Parser`. It does so via `
 * In no way shall the default parser falsify or fabricate results
 * The default parser will always strife to present results in an unambiguous fashion
 * Metadata should be preserved if present.
-  - TODO: give an example for metadata (For new devs who don't know EMMC)
+  - TODO: give an example for metadata (For new devs who don't know EMMC) and / or define 'metadata' in the Terminology section
 
 ## Extendability
 * It must be possible to add parsing capability for output files or quantities without touching the `VaspParser` classes source code. The file in which it is defined should not be part of the modification. This ensures low entry barrier for contributors and remedies common VCS conflicts.
@@ -60,6 +60,12 @@ The `VaspParser` must be inherited from `aiida.parsers.Parser`. It does so via `
 
 ### With BaseRestartWorkChain (proposed change)
 * The default parser should record warnings about known types of VASP failures in a special output node, analogous to the QE plugin, such that (future) error handlers can decide on a restart or exit strategy. Constant monitoring of warnings and errors are also necessary in order to avoid excessive and unnecessary usage of computational resources.
+
+### With BaseRestartWorkChain (counter proposal by DropD)
+* ... To that end capability to read output from an additional monitoring job which can be launched alongside VASP runs may be added. Such a monitoring script is planned to become part of AiiDA-VASP in the future.
+
+#### Reasoning for the counter proposal: 
+The monitoring script should be separate from the parser, though it might reuse file parser code. Launching it alongside VASP is not something the parser can do at all (must be done in `VaspCalculation`). Therefore the necessity to have such a script is not part of the `VaspParser` spec, whereas potentially interfacing with it is.
 
 ## Efficiency
 * When a quantity can be parsed from multiple output files, the default parser should always choose the most robust path by default. If multiples are possible, the smallest in size should be prioritized, then the most efficient (a measure is pending). The default must be overridable on a per `VaspCalculation` basis or in a custom parser
