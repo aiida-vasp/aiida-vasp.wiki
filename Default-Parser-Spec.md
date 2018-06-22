@@ -250,9 +250,8 @@ The current implementation only allows to control which quantities will be parse
 ### Collect `output_parameters` from different parsers
 It should be possible to collect all `output_parameters` from whatever parsers the users request. Now, if we want to add results from both vasprun.xml and OUTCAR we need to write both inside the OUTCAR or the vasprun.xml parser. This is not so clean.
 
-### Consider to change the name of `output_parameters` to something like `output_general`
-This container should contain all kinds of trivial strings, scalars etc. that it does not make sense to put into its own container. Parameters are maybe a bit misleading. The only reason would be if we want to check if VASP have adjusted our input parameters (this sometimes happens). However, since we have renamed the input `parameters` to `incar` we can possibly just utilize `output_incar`, even though that is also a bit misleading, since there is no output incar. However, the representation is the same.
-#### Comments (DropD)
-* Right now it is hard coded in AiiDA to make these scalars etc accessible through `calculation.res.<name>` *only* if `output_parameters` exists *and* is a `ParameterData` node
-* In addition this clashes with the requirement (see above) to be compatible in output node names with the QE plugin. This should be coordinated with the AiiDA-QE developers.
-* What about trying to convince AiiDA-Team to change that into `output_properties` or customizable per `JobCalculation` subclass?
+### Add `output_incar`
+We need this in order to check calculations etc.
+
+### Consider to change the name of `output_parameters` to something like `output_properties`
+This container should contain all kinds of trivial strings, scalars etc. that it does not make sense to put into its own container. `parameters` is maybe a bit misleading. Need to be coordinated with `aiida_core`. Open a ticket on this.
