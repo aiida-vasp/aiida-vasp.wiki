@@ -246,3 +246,9 @@ The two next points need this.
 The current implementation only allows to control which quantities will be parsed by means of `VaspParser.add_parsable_quantity`, 'VaspParser.add_quantity_to_parse' and `VaspParser.add_file_parser`. In order to fulfill the requirements, there should be a way to do this by e.g. providing a list of quantities in the 'parser_settings'.
 
 ### From the `spec.output` definitions in workchain topography, configure the parser accordingly.
+
+### Collect `output_parameters` from different parsers
+It should be possible to collect all `output_parameters` from whatever parsers the users request. Now, if we want to add results from both vasprun.xml and OUTCAR we need to write both inside the OUTCAR or the vasprun.xml parser. This is not so clean.
+
+### Consider to change the name of `output_parameters` to something like `output_general`
+This container should contain all kinds of trivial strings, scalars etc. that it does not make sense to put into its own container. Parameters are maybe a bit misleading. The only reason would be if we want to check if VASP have adjusted our input parameters (this sometimes happens). However, since we have renamed the input `parameters` to `incar` we can possibly just utilize `output_incar`, even though that is also a bit misleading, since there is no output incar. However, the representation is the same.
