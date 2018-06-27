@@ -25,3 +25,12 @@ Slower tests, with isolated environment and testing against multiple AiiDA versi
 tox  # caches isolated python environments
 tox -r  # rebuild environments
 ```
+
+## Advanced test running
+pytest has some options (`-k / -m`) which can be used to run only specific tests. Consult the pytest docs or run `pytest --help | less` to find out more.
+
+This can be done also when running tox, example:
+```
+tox -e aiida_dev -- -k doscar_io --no-cov
+```
+This runs only the `aiida_dev` tox environment and inside that only tests that have `doscar_io` in their name, switching off coverage reporting. This can be helpful when working on a specific area and to avoid coverage reports cluttering the test output.
