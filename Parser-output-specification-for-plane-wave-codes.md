@@ -18,10 +18,25 @@ Quantities of interest (might not be in the respective parsers yet):
   - Any quantity that is not system or size dependent (except of course its value). Typically includes total energies, maximum force, stress, symmetry of cells, tensors etc.
 
 - `trajectories` - Trajectories.
-  - Either this should be further developed to also support KpointData and other quantities or we need to decide it is strictly for structural quantities. If the latter, it seems unsystematic to also have say another object with all the KpointsData for each StructureData etc. A possibility is to add something similar to TrajectoryData
+  - Either this should be further developed to also support KpointData and other quantities or we need to decide it is strictly for structural quantities. If the latter, it seems unsystematic to also have say another object with all the KpointsData for each StructureData etc. A possibility is to add something similar to TrajectoryData that is a container for the other quantities, but why not use TrajectoryData? The definition of trajectory can be broad.
 
-        spec.output('output_chgcar', valid_type=get_data_class('vasp.chargedensity'), required=False)                                                                                                                
-        spec.output('output_wavecar', valid_type=get_data_class('vasp.wavefun'), required=False)                                                                                                                     
+- `charge_density` - The charge density.
+  - A file link to a charge density file.
+
+- `charge_density_all` - The all electron charge density.
+  - A file link to a charge density file.
+
+- `charge_density_core` - The core electron charge density.
+  - A file link to a charge density file.
+
+- `wave_functions` - The wave functions, or their coefficients.
+  - A file link to the wave function or coefficient file.
+
+- `wave_functions_der_X` - The derivative of the wave functions to order X.
+  - A file link to the file that contains some derivative of the wave functions or its coefficients.
+  - Needed for linear response calculations.
+  - We could possibly concatenate this with the `wave_functions`.
+
         spec.output('output_bands', valid_type=get_data_class('array.bands'), required=False)                                                                                                                        
         spec.output('output_forces', valid_type=get_data_class('array'), required=False)                                                                                                                             
         spec.output('output_stress', valid_type=get_data_class('array'), required=False)                                                                                                                             
