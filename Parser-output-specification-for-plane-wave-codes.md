@@ -28,16 +28,16 @@ Quantities of interest (might not be in the respective parsers yet):
   - Similar structure to `electron_bands`. Contains the stuff from the dynamical matrix.
 
 - `phonon_displacements` - `ArrayData` - The phonon eigenmodes, or the eigenvectors.
-  - Would somewhat be similar to the `wave_functions`, but again totally different. We could possibly put it into the `phonon_bands`, but sometimes we only need `phonon_bands` or `phonon_displacements`. Suggested naming for `set_array`: `array`
+  - Would somewhat be similar to the `wave_functions`, but again totally different. We could possibly put it into the `phonon_bands`, but sometimes we only need `phonon_bands` or `phonon_displacements`. Suggested name for `set_array`: `array`
 
 - `forces` - `ArrayData` - The atomic forces in the system.
-  - Again, should be able to contain forces for several sets of atomic configurations. This is in TrajectoryData, but sometimes we only want the forces. This is fine if TrajectoryData was more modular. 
-
+  - Again, should be able to contain forces for several sets of atomic configurations. This is in TrajectoryData, but sometimes we only want the forces. This is fine if TrajectoryData was more modular.  Suggested names for `set_array`: `final` for the final inter atomic forces, `all` for all and `initial` for the first step. `all` etc. should not be the default and should be enabled by another parser setting (that could possibly be general for all quantities).
+ 
 - `stress` - The stress in the system.
-  - Similar comments as for `forces`.
+  - Similar comments as for `forces`. Suggested names for `set_array`, similar to `forces`.
 
 - `dos` - The density of states of a system.
-  - This is in principle something we could calculate in AiiDA from `electronic_bands` or `phonon_bands` so we should consider not storing this, but calculating it on the fly. However, sometimes this calculation is _very_ costly. So we should probably store it.
+  - This is in principle something we could calculate in AiiDA from `electronic_bands` or `phonon_bands` so we should consider not storing this, but calculating it on the fly. However, sometimes this calculation is _very_ costly. So we should probably store it. Suggesting names of `set_array`: `total` for the total density of states (and inside this we store `energies`, `total` and `partial`) for non-spin polarized, while `up` and `down`...
 
 - `charge_density` - The charge density.
   - A file link to a charge density file.
