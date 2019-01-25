@@ -25,7 +25,10 @@ Quantities of interest (might not be in the respective parsers yet):
   - Contains the electronic eigenvalues and the KpointData on which they were calculated.
 
 - `phonon_bands` - The phonon eigenvalues.
-  - Similar structure to `electron_bands`.
+  - Similar structure to `electron_bands`. Contains the stuff from the dynamical matrix.
+
+- `phonon_displacements` - The phonon eigenmodes, or the eigenvectors.
+  - Would somewhat be similar to the `wave_functions`, but again totally different. We could possibly put it into the `phonon_bands`, but sometimes we only need `phonon_bands` or `phonon_displacements`.
 
 - `charge_density` - The charge density.
   - A file link to a charge density file.
