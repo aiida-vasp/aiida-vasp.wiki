@@ -20,6 +20,13 @@ Quantities of interest (might not be in the respective parsers yet):
 - `trajectories` - Trajectories.
   - Either this should be further developed to also support KpointData and other quantities or we need to decide it is strictly for structural quantities. If the latter, it seems unsystematic to also have say another object with all the KpointsData for each StructureData etc. A possibility is to add something similar to TrajectoryData that is a container for the other quantities, but why not use TrajectoryData? The definition of trajectory can be broad.
 
+- `electron_bands` - The electronic eigenvalues.
+  - Tempted to use eigenvalues, but there are so many different types of eigenvalues so this is probably not a good choice. Band is more restrictive, even in the broader sense.
+  - Contains the electronic eigenvalues and the KpointData on which they were calculated.
+
+- `phonon_bands` - The phonon eigenvalues.
+  - Similar structure to `electron_bands`.
+
 - `charge_density` - The charge density.
   - A file link to a charge density file.
 
@@ -29,15 +36,16 @@ Quantities of interest (might not be in the respective parsers yet):
 - `charge_density_core` - The core electron charge density.
   - A file link to a charge density file.
 
-- `wave_functions` - The wave functions, or their coefficients.
-  - A file link to the wave function or coefficient file.
+- `wave_functions` - The coefficients of the wave functions.
+  - A file link to the wave function coefficients file.
 
 - `wave_functions_der_X` - The derivative of the wave functions to order X.
-  - A file link to the file that contains some derivative of the wave functions or its coefficients.
+  - A file link to the file that contains some derivative of the wave functions coefficients.
   - Needed for linear response calculations.
   - We could possibly concatenate this with the `wave_functions`.
 
-        spec.output('output_bands', valid_type=get_data_class('array.bands'), required=False)                                                                                                                        
+
+                                                                                                                      
         spec.output('output_forces', valid_type=get_data_class('array'), required=False)                                                                                                                             
         spec.output('output_stress', valid_type=get_data_class('array'), required=False)                                                                                                                             
         spec.output('output_dos', valid_type=get_data_class('array'), required=False)                                                                                                                                
