@@ -37,7 +37,7 @@ Quantities of interest (might not be in the respective parsers yet):
   - Similar comments as for `forces`. Suggested names for `set_array`, similar to `forces`.
 
 - `dos` - The density of states of a system.
-  - This is in principle something we could calculate in AiiDA from `electronic_bands` or `phonon_bands` so we should consider not storing this, but calculating it on the fly. However, sometimes this calculation is _very_ costly. So we should probably store it. Suggesting names of `set_array`: `total` for the total density of states (and inside this we store `energies`, `total` and `partial`) for non-spin polarized, while `up` and `down`...
+  - This is in principle something we could calculate in AiiDA from `electronic_bands` or `phonon_bands` so we should consider not storing this, but calculating it on the fly. However, sometimes this calculation is _very_ costly. So we should probably store it. Suggesting names of `set_array`: `total` for the total density of states (and inside this we store `energies`, `total` and `partial`) for non-spin polarized, while `up` and `down`.
 
 - `charge_density` - The charge density.
   - A file link to a charge density file.
