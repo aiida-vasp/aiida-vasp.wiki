@@ -3,21 +3,21 @@ This is a document that will try to coordinate the output node naming and conten
 A note: We should not strive to put all ionic/displacement/trajectory dependent variables into TrajectoryData. Possibly one is only interested in one of those quantities and then it makes no sense to store everything in the database. TrajectoryData could be used as a composite, taking links to the other datatypes. E.g. if several steps is done and all the other datatypes (not just StructureData) changes, i.e. KpointData one can store links to these. In general we could do this for most quantities.
 
 Quantities of interest (might not be in the respective parsers yet):
-- `kpoints`. The kpoint grid used
+- `kpoints` - The kpoint grid used.
   - Input grid/mesh for regular calculations (this is already present as KpointsData).
   - Resulting irreducible kpoints.
   - Including possible changes of the irreducible grid due to atomic displacements etc. (often handles as ionic steps). This is currently not a possibility and several KpointsData has to be used. These can however not be be stored in any other AiiDA data object. The only option is now to store the kpoints in custom ArrayData objects.
   - Full k-point grids when special methods are used. E.g. we might want to store both the irreducible used for the regular calculation and another kpoint object for some special property. Now, these kpoints are stored in custom ArrayData objects, which contain both this kpoint grid and the quantities of interest. Again, there is a problem of not being able to store AiiDA data objects inside others.
 
-- `structure`. The structure
+- `structure` - The structure.
   - The input structure
   - The relaxed structure
   - Intermediate structure, or displaced structures etc. These can now reside in TrajectoryData.
 
-- `parameters` - Output parameters
+- `parameters` - Output parameters.
   - Any quantity that is not system or size dependent (except of course its value). Typically includes total energies, maximum force, stress, symmetry of cells, tensors etc.
 
-- `trajectories` - Trajectories
+- `trajectories` - Trajectories.
   - Either this should be further developed to also support KpointData and other quantities or we need to decide it is strictly for structural quantities. If the latter, it seems unsystematic to also have say another object with all the KpointsData for each StructureData etc. A possibility is to add something similar to TrajectoryData
 
         spec.output('output_chgcar', valid_type=get_data_class('vasp.chargedensity'), required=False)                                                                                                                
