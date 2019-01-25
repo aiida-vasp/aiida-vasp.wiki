@@ -14,10 +14,10 @@ Quantities of interest (might not be in the respective parsers yet):
   - The relaxed structure
   - Intermediate structure, or displaced structures etc. These can now reside in TrajectoryData.
 
-- Output parameters
+- `parameters` - Output parameters
   - Any quantity that is not system or size dependent (except of course its value). Typically includes total energies, maximum force, stress, symmetry of cells, tensors etc.
 
-- Trajectories
+- `trajectories` - Trajectories
   - Either this should be further developed to also support KpointData and other quantities or we need to decide it is strictly for structural quantities. If the latter, it seems unsystematic to also have say another object with all the KpointsData for each StructureData etc. A possibility is to add something similar to TrajectoryData
 
         spec.output('output_chgcar', valid_type=get_data_class('vasp.chargedensity'), required=False)                                                                                                                
