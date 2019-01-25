@@ -30,6 +30,11 @@ Quantities of interest (might not be in the respective parsers yet):
 - `phonon_displacements` - The phonon eigenmodes, or the eigenvectors.
   - Would somewhat be similar to the `wave_functions`, but again totally different. We could possibly put it into the `phonon_bands`, but sometimes we only need `phonon_bands` or `phonon_displacements`.
 
+- `forces` - The atomic forces in the system.
+  - Again, should be able to contain forces for several sets of atomic configurations. This is in TrajectoryData, but sometimes we only want the forces. This is fine if TrajectoryData was more modular.
+
+- `stress` - The stress in the system.
+
 - `charge_density` - The charge density.
   - A file link to a charge density file.
 
