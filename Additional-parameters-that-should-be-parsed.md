@@ -8,4 +8,4 @@ Hybrids:
 
 MBPT:
 - dielectrics
-- all types of corrections
+- all types of corrections (should we correct the parameters itself, e.g. the energies and just store that as a new parameter?)
