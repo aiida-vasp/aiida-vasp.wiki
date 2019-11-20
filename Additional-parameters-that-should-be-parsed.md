@@ -1,3 +1,6 @@
+General:
+- HDF5 parser
+
 DFT:
 - `NG(X,Y,Z)` and `NG(X,Y,Z)F`, needed for instance to create more accurate all-electron densities, tuning convergence/accuracy, equation of states etc.
 - Mixing parameters, i.e. `AMIX`, `BMIX` etc. if we want to make a workchain to tune those before starting a longer run. Will be important when we for instance start to do MLFF or long MD runs.
