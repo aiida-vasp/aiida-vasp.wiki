@@ -6,17 +6,16 @@ that instantiates the following classes:
 * `self.settings = ParserSettings(settings, DEFAULT_OPTIONS)`
 
 ## get_quantity
-`get_quantity` is a dynamically generated method that returns a container of methods and is a class instance of `Delegate` inherited from list. Methods are stored by
+`get_quantity` is a class instance of `Delegate` inherited from list and also works like a dynamically generated method by the trick of `__call__`. Methods can be stored by
 ```
-calc_parser_cls.get_quantity.append(self.get_quantity)  #  used in this way inside BaseFileParser
+calc_parser_cls.get_quantity.append(self.get_quantity)  #  inside BaseFileParser
 ```
-The stored methods are called by
+The first valid result of returned values of the stored methods is obtained by
 ```
 result = self.get_quantity(quantity)
 ```
 
-## Note for nodes:
-`self.node` is AiiDA's Node class instance. But `ParserSettings.nodes` is a dictionary that contains datasets to be converted to AiiDA data types and then attached to AiiDA Node's.
+`get_quantity` is dynamically defined in `NodeComposer` independently from that in `VaspParser`.
 
 # ParserManager
 that accesses the `VaspParser` instance by
@@ -39,6 +38,9 @@ that accesses the `VaspParser` instance by
 
 # ParserSettings
 `self.parser_definitions` is read from `FILE_PARSER_SETS`. `self.nodes` is read from `NODES`.
+
+## Variable name of node and nodes
+Everywhere `self.node` is usually used to store an AiiDA Node class instance. `ParserSettings.nodes` is a dictionary that contains datasets **to be converted** to AiiDA data types and finally attached to AiiDA Node's.
 
 # BaseFileParser
 ## get_quantity()
