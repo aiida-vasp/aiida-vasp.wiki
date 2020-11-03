@@ -38,4 +38,8 @@ that accesses the `VaspParser` instance by
 * `VaspParser.quantities`
 
 # ParserSettings
-`self.parser_definitions` is read from `FILE_PARSER_SETS`. `self.nodes` is read from `NODES`.
+`self.parser_definitions` is read from `FILE_PARSER_SETS`. `self.nodes` is read from `NODES`.
+
+# BaseFileParser
+## get_quantity()
+This method works as `VaspParser.get_quantity()`. The properties that will be parsed are written in `self.parsable_items` that is defined in each `FileParser` as the `PARSABLE_ITEMS` class variable. Then the data are parsed by calling `self._parse_file()` defined in each `FileParser`. For example in `VasprunParser`, `self._parse_file()` returns a dict such as `{'dos': getattr(self, 'dos')}`.
