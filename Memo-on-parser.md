@@ -38,4 +38,4 @@ that accesses the `VaspParser` instance by
 * `VaspParser.quantities`
 
 # `ParserSettings
-`self.parser_definitions` is read from `FILE_PARSER_SETS`. `self.nodes` is read from NODES`.
+`self.parser_definitions` is read from `FILE_PARSER_SETS`. `self.nodes` is read from `NODES`.
