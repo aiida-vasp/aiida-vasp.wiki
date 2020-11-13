@@ -30,10 +30,10 @@ result = self.get_quantity(quantity)
 
 # ParserManager
 that accesses the `VaspParser` instance by
-* `VaspParser.logger.warning()`
-* `VaspParser.node.get_retrieve_temporary_list()`
-* `VaspParser.node.get_retrieve_list()`
-* `VaspParser.get_file()`
+* `VaspParser.logger.warning()` (`Parser.logger`)
+* `VaspParser.node.get_retrieve_temporary_list()` (`Parser.node`)
+* `VaspParser.node.get_retrieve_list()` (`Parser.node`)
+* `VaspParser.get_file()` (`BaseParser.get_file()`)
 
 In `ParserManager._set_file_parser()`, `FileParser` is instantiated where `BaseFileParser` (or its inherited `FileParser`) gets the `VaspParser` instance as an input that is stored in `self._vasp_parser`. This `self._vasp_parser` in `FileParser` seems to be used only in `VasprunParser`.
 
