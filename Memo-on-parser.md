@@ -1,3 +1,10 @@
+# AiiDA Parser
+* `node`: An instance of a class inherited from `CalcJobNode`.
+* `exit_codes`: That of an instance of a class inherited from `CalcJob`.
+* `retrieved`: Retrieved FolderData of `self.node`.
+* `outputs`: A dict-like instance
+* `out(link_label, node)`: `self._outputs[link_label] = node`
+
 # VaspParser
 that instantiates the following classes:
 * `node_assembler = NodeComposer(vasp_parser=self)`
