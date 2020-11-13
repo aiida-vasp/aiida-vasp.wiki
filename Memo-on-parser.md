@@ -39,7 +39,7 @@ In `ParserManager._set_file_parser()`, `FileParser` is instantiated where `BaseF
 
 # ParsableQuantities
 that accesses the `VaspParser` instance by
-* `VaspParser.retrieved_content.keys()`
+* `VaspParser.retrieved_content.keys()` (`BaseParser.retrieved_content`)
 * `VaspParser.settings.parser_definitions.items()`
 
 # NodeComposer
