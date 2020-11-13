@@ -5,7 +5,7 @@
 * `outputs`: A dict-like instance
 * `out(self, link_label, node)`: `self._outputs[link_label] = node`
 
-# VaspParser
+# VaspParser <- BaseParser <- Parser
 This is instantiated via `CalcJob.parse()`. `CalcJobNode` instance (`self.node`) is passed to this instance.
 
 This instantiates the following classes:
