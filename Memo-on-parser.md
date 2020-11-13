@@ -1,3 +1,5 @@
+Parsing starts with `VaspParser`.
+
 # AiiDA Parser
 * `node`: An instance of a class inherited from `CalcJobNode`.
 * `exit_codes`: That of an instance of a class inherited from `CalcJob`.
