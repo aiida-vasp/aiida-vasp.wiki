@@ -1,7 +1,7 @@
 Parsing starts with `VaspParser`.
 
 # AiiDA Parser
-* `node`: An instance of a class inherited from `CalcJobNode`.
+* `node`: An instance of `CalcJobNode`.
 * `exit_codes`: That of an instance of a class inherited from `CalcJob`.
 * `retrieved`: Retrieved FolderData of `self.node`.
 * `outputs`: A dict-like instance
