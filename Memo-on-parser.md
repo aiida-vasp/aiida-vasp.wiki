@@ -6,7 +6,9 @@
 * `out(self, link_label, node)`: `self._outputs[link_label] = node`
 
 # VaspParser
-that instantiates the following classes:
+This is instantiated via `CalcJob.parse()`. `CalcJobNode` instance (`self.node`) is passed to this instance.
+
+This instantiates the following classes:
 * `node_assembler = NodeComposer(vasp_parser=self)`
 * `self.quantities = ParsableQuantities(vasp_parser=self)`
 * `self.parsersset = ParserManager(vasp_parser=self)`
