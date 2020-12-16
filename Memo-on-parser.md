@@ -44,7 +44,7 @@ that accesses the `VaspParser` instance by
 
 # NodeComposer
 * `compose(node_type)` returns an unstored AiiDA node of the `node_type`. This is called in `VaspParser.parse()`.
-* `compose(note_type)` calls `_compose_node_type(node_type, inputs)`, where `inputs` is a dict that contains `self.get_quantity(quantity_name)[quantity_name]`. This `get_quantity` is delegated by `BaseFileParser.get_quantity`. This delegation should be removed at some point because it's unnecessarily complicated. 
+* `compose(note_type)` calls `_compose_node_type(node_type, inputs)`, where `inputs` is a dict that contains `self.get_quantity(quantity_name)[quantity_name]`. This `get_quantity` is delegated by `BaseFileParser.get_quantity`. This delegation should be removed at some point because it's unnecessarily complicated. See https://github.com/aiida-vasp/aiida-vasp/wiki/Memo-on-parser#get_quantity.
 
 `NodeComposer` accesses the `VaspParser` instance by
 * `VaspParser.get_inputs()`
