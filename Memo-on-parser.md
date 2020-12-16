@@ -45,7 +45,8 @@ that accesses the `VaspParser` instance by
 # NodeComposer
 * `compose(node_type)` returns an unstored AiiDA node of the `node_type`. This is called in `VaspParser.parse()`.
 * `compose(note_type)` calls `_compose_node_type(node_type, inputs)`, where `inputs` (1) is a dict that contains `self.get_quantity(quantity_name)[quantity_name]`. This `get_quantity` is delegated by `BaseFileParser.get_quantity`. This delegation should be removed at some point because it's unnecessarily complicated. See https://github.com/aiida-vasp/aiida-vasp/wiki/Memo-on-parser#get_quantity.
-* The `get_quantity` returns a dict `{quantity: self._parsed_data.get(quantity)}` but again `BaseFileParser._parsed_data` is a dict, which contains the result of `SomeFileParser._parse_file(inputs)`. Here we arrive at a specific file parser. For example, `VasprunParser._parse_file(inputs)` returns a dict. Here `inputs` (2) is not the same as `inputs` (1), but that normally created in `get_quantity` by `inputs.update(self._vasp_parser.get_inputs(inp))`.
+* The `get_quantity` returns a dict `{quantity: self._parsed_data.get(quantity)}` but again `BaseFileParser._parsed_data` is a dict, which contains the result of `SomeFileParser._parse_file(inputs)`. Here we arrive at a specific file parser.
+* For example, `VasprunParser._parse_file(inputs)` returns a dict. Here `inputs` (2) is not the same as `inputs` (1), but that normally created in `get_quantity` by `inputs.update(self._vasp_parser.get_inputs(inp))`.
 
 `NodeComposer` accesses the `VaspParser` instance by
 * `VaspParser.get_inputs()`
