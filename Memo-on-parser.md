@@ -43,6 +43,8 @@ that accesses the `VaspParser` instance by
 * `VaspParser.settings.parser_definitions.items()`
 
 # NodeComposer
+
+`compose(node_type)` returns an unstored AiiDA node of the `node_type`. This is called in `VaspParser.parse()`.
 that accesses the `VaspParser` instance by
 * `VaspParser.get_inputs()`
 * `VaspParser.quantities`
