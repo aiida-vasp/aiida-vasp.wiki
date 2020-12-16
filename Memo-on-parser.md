@@ -48,7 +48,7 @@ that accesses the `VaspParser` instance by
 3. The `get_quantity` returns a dict `{quantity: self._parsed_data.get(quantity)}` but again `BaseFileParser._parsed_data` is a dict, which contains the result of `SomeFileParser._parse_file(inputs)`. Here we arrive at a specific file parser.
 4. For example, `VasprunParser._parse_file(inputs)` returns a dict. Here `inputs (2)` is not the same as `inputs (1)`, and often empty, but that can be created in `get_quantity` by `inputs.update(self._vasp_parser.get_inputs(inp))`. Here, too much complication as shown next.
 5. This step can be understood on demand. This should not be written in this way. `VaspParser.get_inputs(quantity)` is the circular reference, which should be fixed. This `get_inputs(quantity)` returns `self._output_nodes` that contains result of `SomeFileParser.get_quantity(quantity)` see https://github.com/aiida-vasp/aiida-vasp/wiki/Memo-on-parser#get_quantity-1. Then `self._output_nodes.update(self.get_quantity(quantity))`).
-
+6. `VasprunParser._parse_file(inputs={})`, `quantities_to_parse` usually comes from `ParserSettings.quantities_to_parse()`, which means `aiida_vasp.parsers.settings.NODES['quantities']` that is a list. Then the `quantities_to_parse` triggers the method with the item name, `result[quantity] = getattr(self, quantity)`.
 
 `NodeComposer` accesses the `VaspParser` instance by
 * `VaspParser.get_inputs()`
