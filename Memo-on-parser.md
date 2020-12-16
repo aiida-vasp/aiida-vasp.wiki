@@ -47,7 +47,7 @@ that accesses the `VaspParser` instance by
 2. `compose(note_type)` calls `_compose_node_type(node_type, inputs)`, where `inputs (1)` is a dict that contains `self.get_quantity(quantity_name)[quantity_name]`. This `get_quantity` is delegated by `BaseFileParser.get_quantity`. This delegation should be removed at some point because it's unnecessarily complicated. See https://github.com/aiida-vasp/aiida-vasp/wiki/Memo-on-parser#get_quantity.
 3. The `get_quantity` returns a dict `{quantity: self._parsed_data.get(quantity)}` but again `BaseFileParser._parsed_data` is a dict, which contains the result of `SomeFileParser._parse_file(inputs)`. Here we arrive at a specific file parser.
 4. For example, `VasprunParser._parse_file(inputs)` returns a dict. Here `inputs (2)` is not the same as `inputs (1)`, but that normally created in `get_quantity` by `inputs.update(self._vasp_parser.get_inputs(inp))`.
-5. `VaspParser.get_inputs(quantity)` is the circular reference, which should be fixed. This `get_inputs(quantity)` returns `self._output_nodes` that contains result of `SomeFileParser.get_quantity(quantity)` (`self._output_nodes.update(self.get_quantity(quantity))`).
+5. `VaspParser.get_inputs(quantity)` is the circular reference, which should be fixed. This `get_inputs(quantity)` returns `self._output_nodes` that contains result of `SomeFileParser.get_quantity(quantity)` see https://github.com/aiida-vasp/aiida-vasp/wiki/Memo-on-parser#get_quantity-1. Then `self._output_nodes.update(self.get_quantity(quantity))`).
 
 
 `NodeComposer` accesses the `VaspParser` instance by
