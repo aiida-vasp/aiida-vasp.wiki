@@ -55,16 +55,16 @@ that accesses the `VaspParser` instance by
 [in VasprunParser._parse_file()]
 
         for quantity in quantities_to_parse:
-            if quantity in self.parsable_items:  <-- VasprunParser.PARSABLE_ITEMS
+            if quantity in self.parsable_items:    <-- VasprunParser.PARSABLE_ITEMS
                 result[quantity] = getattr(self, quantity)
 ```
 ```
 NODES = {
     ...
-    'energies': {  <-- node_name (e.g. from 'add_node_name')
+    'energies': {      <-- node_name (e.g. from 'add_node_name')
         'link_name': 'energies',
         'type': 'array',
-        'quantities': ['energies'],  <-- quantities_to_parse
+        'quantities': ['energies'],      <-- quantities_to_parse
     },
     ...
 }
