@@ -49,7 +49,7 @@ that accesses the `VaspParser` instance by
 4. For example, `VasprunParser._parse_file(inputs)` returns a dict (`result`). This `inputs (2)` is not the same as `inputs (1)` above, and often empty, but that can be created in `get_quantity` by `inputs.update(self._vasp_parser.get_inputs(inp))`. Here, too much complication as shown next.
 5. This step can be understood on demand. This should not be written in this way. `VaspParser.get_inputs(quantity)` is the circular reference, which should be fixed. This `get_inputs(quantity)` returns `self._output_nodes` that contains result of `SomeFileParser.get_quantity(quantity)` see https://github.com/aiida-vasp/aiida-vasp/wiki/Memo-on-parser#get_quantity-1. Then `self._output_nodes.update(self.get_quantity(quantity))`).
 6. In `VasprunParser._parse_file(inputs={})`, what will be parsed are stored in `quantities_to_parse` that usually comes from `ParserSettings.quantities_to_parse()`, which means `aiida_vasp.parsers.settings.NODES['quantities']` (see below) that is a list. Then the `quantities_to_parse` triggers the method with the item name, `result[quantity] = getattr(self, quantity)`.
-7. In `VasprunParser.getattr('energies')`
+7. In `VasprunParser.getattr('energies')` returns a dict.
 
 ```
 [in VasprunParser._parse_file()]
