@@ -13,7 +13,7 @@
     4. The file `parsers` are initialized using the `ParserManager` class. This basically sets which file parsers class to physical file mapping and checks that the file is there etc. It is again only initialized and later calls to `parses.somemethods` are performed after the `parse` is executed to actually perform these tasks.
 4. The `parse` in `VaspParser` is executed and the actual parsing starts.
 5. First a few checks of missing critical files are performed. If a critical file is not found an exit code is returned.
-6. 
+6. Then `quantities.setup` is executed, which 
 
 Parsing starts with `VaspParser`. The parsing from AiiDA is triggered by calling the `parse` method in `VaspParser`. This intrinsic AiiDA functionality. When `parse` completes, the parsing should be completed and 
 
