@@ -53,6 +53,7 @@ that accesses the `VaspParser` instance by
 
 ```
 (in VasprunParser._parse_file())
+
         for quantity in quantities_to_parse:
             if quantity in self.parsable_items:  <-- VasprunParser.PARSABLE_ITEMS
                 result[quantity] = getattr(self, quantity)
