@@ -52,12 +52,17 @@ that accesses the `VaspParser` instance by
 7. In `VasprunParser.getattr('energies')`
 
 ```
+        for quantity in quantities_to_parse:
+            if quantity in self.parsable_items:  <-- VasprunParser.PARSABLE_ITEMS
+                result[quantity] = getattr(self, quantity)
+```
+```
 NODES = {
     ...
-    'energies': {
+    'energies': {  <-- node_name (e.g. from 'add_node_name')
         'link_name': 'energies',
         'type': 'array',
-        'quantities': ['energies'],
+        'quantities': ['energies'],  <-- quantities_to_parse
     },
     ...
 }
