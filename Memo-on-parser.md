@@ -49,7 +49,7 @@ that accesses the `VaspParser` instance by
 4. For example, `VasprunParser._parse_file(inputs)` returns a dict (`result`). This `inputs (2)` is not the same as `inputs (1)` above, and often empty, but that can be created in `get_quantity` by `inputs.update(self._vasp_parser.get_inputs(inp))`. Here, too much complication as shown next.
 5. This step can be understood on demand. This should not be written in this way. `VaspParser.get_inputs(quantity)` is the circular reference, which should be fixed. This `get_inputs(quantity)` returns `self._output_nodes` that contains result of `SomeFileParser.get_quantity(quantity)` see https://github.com/aiida-vasp/aiida-vasp/wiki/Memo-on-parser#get_quantity-1. Then `self._output_nodes.update(self.get_quantity(quantity))`).
 6. In `VasprunParser._parse_file(inputs={})`, what will be parsed are stored in `quantities_to_parse` that usually comes from `ParserSettings.quantities_to_parse()`, which means `aiida_vasp.parsers.settings.NODES['quantities']` (see below) that is a list. Then the `quantities_to_parse` triggers the method with the item name, `result[quantity] = getattr(self, quantity)`.
-7. For example, `VasprunParser.getattr('energies')` returns a dict.
+7. For example, `VasprunParser.getattr('energies')` returns a dict. Parsevasp returns list of arrays 
 
 ```
 [in VasprunParser._parse_file()]
@@ -70,7 +70,13 @@ NODES = {
 }
 ```
 
+``
+self._xml.get_energies(status='all', etype='energy_no_entropy', nosc=True)
+[-43.31210622, -43.31210622]
 ```
+
+```
+self._xml.get_energies(status='all', etype='energy_no_entropy', nosc=False)
 [array([163.37398579,  14.26925896, -23.05190509, -34.91615104,
        -40.20080347, -42.18390876, -42.97469852, -43.31556073,
        -43.60169068, -43.61723125, -43.61871511, -43.61879751,
