@@ -71,7 +71,7 @@ NODES = {
 }
 ```
 
-``
+```
 self._xml.get_energies(status='all', etype='energy_no_entropy', nosc=True)
 [-43.31210622, -43.31210622]
 ```
