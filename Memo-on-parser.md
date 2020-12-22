@@ -20,7 +20,7 @@ Parsing starts with `VaspParser`. The parsing from AiiDA is triggered by calling
 # AiiDA Parser
 * `node`: An instance of `CalcJobNode`.
 * `exit_codes`: That of an instance of a class inherited from `CalcJob`.
-* `retrieved`: Retrieved FolderData of `self.node`.
+* `retrieved`: Retrieved `FolderData` of `self.node`.
 * `outputs`: A dict-like instance
 * `out(self, link_label, node)`: `self._outputs[link_label] = node`
 
