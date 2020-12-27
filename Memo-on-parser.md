@@ -78,3 +78,4 @@ DEFAULT_OPTIONS = {
         },
     ...
 ```
+`self._parsable_items = self.PARSABLE_ITEMS`
