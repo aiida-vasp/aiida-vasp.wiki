@@ -58,7 +58,7 @@ NODES = {
     },
 ...
 ```
-`NODES.keys()` correspond to those given by `'alternatives'` in `PARSABLE_ITEMS`?
+`NODES.keys()` correspond to those given by `'alternatives'` in `PARSABLE_ITEMS` and also ParsableQuantities()._parsable_quantities.keys().
 ### `node_composer.py`
 ```
 NODES_TYPES = {
