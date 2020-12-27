@@ -45,7 +45,7 @@ FILE_PARSER_SETS = {
 ...
 ```
 
-###`node_composer.py`
+### `node_composer.py`
 ```
 NODES_TYPES = {
     'dict': ['total_energies', 'maximum_force', 'maximum_stress', 'symmetries', 'magnetization', 'site_magnetization', 'notifications'],
@@ -59,7 +59,7 @@ NODES_TYPES = {
 }
 ```
 
-###`vasprun.py`
+### `vasprun.py`
 ```
 DEFAULT_OPTIONS = {
     'quantities_to_parse': [
