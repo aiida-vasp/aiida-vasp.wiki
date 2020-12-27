@@ -45,3 +45,16 @@ FILE_PARSER_SETS = {
 ...
 ```
 
+###`node_composer.py`
+```
+NODES_TYPES = {
+    'dict': ['total_energies', 'maximum_force', 'maximum_stress', 'symmetries', 'magnetization', 'site_magnetization', 'notifications'],
+    'array.kpoints': ['kpoints'],
+    'structure': ['structure'],
+    'array.trajectory': ['trajectory'],
+    'array.bands': ['eigenvalues', 'kpoints', 'occupancies'],
+    'vasp.chargedensity': ['chgcar'],
+    'vasp.wavefun': ['wavecar'],
+    'array': [],
+}
+```
