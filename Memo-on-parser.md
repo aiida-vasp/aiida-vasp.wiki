@@ -61,15 +61,12 @@ NODES_TYPES = {
 
 ###`vasprun.py`
 ```
-NODES_TYPES = {
-    'dict': ['total_energies', 'maximum_force', 'maximum_stress', 'symmetries', 'magnetization', 'site_magnetization', 'notifications'],
-    'array.kpoints': ['kpoints'],
-    'structure': ['structure'],
-    'array.trajectory': ['trajectory'],
-    'array.bands': ['eigenvalues', 'kpoints', 'occupancies'],
-    'vasp.chargedensity': ['chgcar'],
-    'vasp.wavefun': ['wavecar'],
-    'array': [],
+DEFAULT_OPTIONS = {
+    'quantities_to_parse': [
+        'structure', 'eigenvalues', 'dos', 'bands', 'kpoints', 'occupancies', 'trajectory', 'energies', 'projectors', 'dielectrics',
+        'born_charges', 'hessian', 'dynmat', 'forces', 'stress', 'total_energies', 'maximum_force', 'maximum_stress'
+    ],
+    'energy_type': ['energy_no_entropy']
 }
 ```
 ```
