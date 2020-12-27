@@ -41,6 +41,21 @@ NODES = {
         'type': 'dict',
         'quantities': ['total_energies', 'maximum_stress', 'maximum_force', 'symmetries', 'magnetization', 'notifications']
     },
+    'kpoints': {
+        'link_name': 'kpoints',
+        'type': 'array.kpoints',
+        'quantities': ['kpoints'],
+    },
+    'structure': {
+        'link_name': 'structure',
+        'type': 'structure',
+        'quantities': ['structure'],
+    },
+    'poscar-structure': {
+        'link_name': 'structure',
+        'type': 'structure',
+        'quantities': ['poscar-structure'],
+    },
 ...
 ```
 
