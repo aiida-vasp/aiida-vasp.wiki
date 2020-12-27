@@ -21,5 +21,27 @@ Memo on parser before refactoring was moved to https://github.com/aiida-vasp/aii
 Parsing starts with `VaspParser`. The parsing from AiiDA is triggered by calling the `parse` method in `VaspParser`. This intrinsic AiiDA functionality. When `parse` completes, the parsing should be completed and 
 
 # Refactoring
+## Data structures
+`settings.py
+```
+FILE_PARSER_SETS = {
+    'default': {
+        'DOSCAR': {
+            'parser_class': DosParser,
+            'is_critical': False,
+            'status': 'Unknown'
+        },
+...
+```
 
+```
+FILE_PARSER_SETS = {
+    'default': {
+        'DOSCAR': {
+            'parser_class': DosParser,
+            'is_critical': False,
+            'status': 'Unknown'
+        },
+...
+```
 
