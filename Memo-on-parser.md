@@ -35,13 +35,12 @@ FILE_PARSER_SETS = {
 ```
 
 ```
-FILE_PARSER_SETS = {
-    'default': {
-        'DOSCAR': {
-            'parser_class': DosParser,
-            'is_critical': False,
-            'status': 'Unknown'
-        },
+NODES = {
+    'misc': {
+        'link_name': 'misc',
+        'type': 'dict',
+        'quantities': ['total_energies', 'maximum_stress', 'maximum_force', 'symmetries', 'magnetization', 'notifications']
+    },
 ...
 ```
 
