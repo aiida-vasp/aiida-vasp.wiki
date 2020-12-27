@@ -22,7 +22,7 @@ Parsing starts with `VaspParser`. The parsing from AiiDA is triggered by calling
 
 # Refactoring
 ## Data structures
-`settings.py
+`settings.py`
 ```
 FILE_PARSER_SETS = {
     'default': {
