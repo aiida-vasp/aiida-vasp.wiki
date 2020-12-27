@@ -78,4 +78,4 @@ DEFAULT_OPTIONS = {
         },
     ...
 ```
-`self._parsable_items = self.PARSABLE_ITEMS`
+`self._parsable_items = self.PARSABLE_ITEMS`. This can be accessed as the attribute `parsable_items` of the file parser instance (`@property`).
