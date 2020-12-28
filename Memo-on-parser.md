@@ -96,3 +96,6 @@ The items of `'quantities_to_parse'` are used to access the kyes of `PARSABLE_IT
     ...
 ```
 `self._parsable_items = self.PARSABLE_ITEMS`. This can be accessed as the attribute `parsable_items` of the file parser instance (`@property`).
+
+# Screening steps of quantities to parse
+...
