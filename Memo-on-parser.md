@@ -33,6 +33,8 @@ FILE_PARSER_SETS = {
         },
 ...
 ```
+`FILE_PARSER_SETS['default'].keys()` are accessed by the file name obtained from `parser.retrieved`, e.g.,
+`[retrieved_file.name for retrieved_file in parser.retrieved.list_objects()]`.
 
 ```
 NODES = {
