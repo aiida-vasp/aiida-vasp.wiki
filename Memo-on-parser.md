@@ -59,7 +59,7 @@ NODES = {
     },
 ...
 ```
-`NODES.keys()` (or `Settings.output_nodes_dict.keys()`) are identifiers locally used (here we call it `node_name`). `NODES[node_name]['link_name']` is the AiiDA link label. Each element of `NODES[node_name]['quantities']` corresponds to one of those given by `'alternatives'` in `PARSABLE_ITEMS` and also `ParsableQuantities()._parsable_quantities.keys()`.
+`NODES.keys()` (or `Settings.output_nodes_dict.keys()`) are identifiers locally used (here we call it `node_name` and it seems `node_name` will not be stored in AiiDA database.) `NODES[node_name]['link_name']` is the AiiDA link label. Each element of `NODES[node_name]['quantities']` corresponds to one of those given by `'alternatives'` in `PARSABLE_ITEMS` and also `ParsableQuantities()._parsable_quantities.keys()`.
 ### `node_composer.py`
 ```
 NODES_TYPES = {
