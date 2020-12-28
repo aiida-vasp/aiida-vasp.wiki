@@ -59,7 +59,7 @@ NODES = {
     },
 ...
 ```
-`NODES.keys()` (or `Settings.output_nodes_dict.keys()`) correspond to those given by `'alternatives'` in `PARSABLE_ITEMS` and also `ParsableQuantities()._parsable_quantities.keys()`.
+`NODES.keys()` (or `Settings.output_nodes_dict.keys()`) correspond to the AiiDA node names. Each element of `NODES[node_name]['quantities']` corresponds to one of those given by `'alternatives'` in `PARSABLE_ITEMS` and also `ParsableQuantities()._parsable_quantities.keys()`.
 ### `node_composer.py`
 ```
 NODES_TYPES = {
