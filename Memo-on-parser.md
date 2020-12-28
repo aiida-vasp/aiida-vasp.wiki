@@ -33,8 +33,7 @@ FILE_PARSER_SETS = {
         },
 ...
 ```
-The dict keys of `FILE_PARSER_SETS['default']` are accessed by the file name obtained from `parser.retrieved`, e.g.,
-`[retrieved_file.name for retrieved_file in parser.retrieved.list_objects()]`.
+The dict key of `FILE_PARSER_SETS['default']` is accessed by a file name obtained from `parser.retrieved`, e.g., each of `[retrieved_file.name for retrieved_file in parser.retrieved.list_objects()]`.
 
 ```
 NODES = {
