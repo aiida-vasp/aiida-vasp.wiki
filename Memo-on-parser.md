@@ -58,7 +58,7 @@ NODES = {
     },
 ...
 ```
-`NODES.keys()` (`Settings.output_nodes_dict.keys()`) correspond to those given by `'alternatives'` in `PARSABLE_ITEMS` and also `ParsableQuantities()._parsable_quantities.keys()`.
+`NODES.keys()` (or `Settings.output_nodes_dict.keys()`) correspond to those given by `'alternatives'` in `PARSABLE_ITEMS` and also `ParsableQuantities()._parsable_quantities.keys()`.
 ### `node_composer.py`
 ```
 NODES_TYPES = {
