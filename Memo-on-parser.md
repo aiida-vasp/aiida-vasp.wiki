@@ -73,7 +73,7 @@ NODES_TYPES = {
 }
 ```
 
-### `vasprun.py`
+### `vasprun.py` (specific file parser dependent)
 ```
 DEFAULT_OPTIONS = {
     'quantities_to_parse': [
