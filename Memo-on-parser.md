@@ -83,6 +83,7 @@ DEFAULT_OPTIONS = {
     'energy_type': ['energy_no_entropy']
 }
 ```
+The items of `'quantities_to_parse'` are used to access the kyes of `PARSABLE_ITEMS`.
 ```
     PARSABLE_ITEMS = {
         'structure': {
