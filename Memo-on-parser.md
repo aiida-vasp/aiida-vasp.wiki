@@ -74,7 +74,7 @@ NODES_TYPES = {
 }
 ```
 
-### `vasprun.py` (specific file parser dependent)
+### `vasprun.py`
 ```
 DEFAULT_OPTIONS = {
     'quantities_to_parse': [
@@ -97,5 +97,16 @@ The items of `'quantities_to_parse'` are used to access the kyes of `PARSABLE_IT
 ```
 `self._parsable_items = self.PARSABLE_ITEMS`. This can be accessed as the attribute `parsable_items` of the file parser instance (`@property`).
 
+### `poscar.py`
+
+```
+    PARSABLE_ITEMS = {
+        'poscar-structure': {
+            'inputs': [],
+            'name': 'structure',
+            'prerequisites': [],
+        },
+    }
+```
 # Screening steps of quantities to parse
 ...
