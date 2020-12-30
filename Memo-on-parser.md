@@ -108,5 +108,9 @@ The items of `'quantities_to_parse'` are used to access the kyes of `PARSABLE_IT
         },
     }
 ```
-# Screening steps of quantities to parse
-...
+## Variable names
+* `node_key`
+* `quantity_name`
+* `quantity_key`
+* `quantity_dict`
+* `quantity_items`
