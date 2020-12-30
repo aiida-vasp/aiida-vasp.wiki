@@ -95,7 +95,7 @@ The items of `'quantities_to_parse'` are used to access the kyes of `PARSABLE_IT
         },
     ...
 ```
-`self._parsable_items = self.PARSABLE_ITEMS`. This can be accessed as the attribute `parsable_items` of the file parser instance (`@property`).
+`self._parsable_items = self.PARSABLE_ITEMS`. This can be accessed as the attribute `parsable_items` of the file parser instance (`@property`). `'name'` corresponds to elements of `NODES` items' `'quantities'`. Elements of `'prerequisites'` and `'alternatives'` correspond to keys of `parsable_items`.
 
 ### `poscar.py`
 
