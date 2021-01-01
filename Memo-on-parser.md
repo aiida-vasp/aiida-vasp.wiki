@@ -22,6 +22,29 @@ Parsing starts with `VaspParser`. The parsing from AiiDA is triggered by calling
 
 # Refactoring
 ## Data structures
+### `vasp.py`
+```
+DEFAULT_OPTIONS = {
+    'add_trajectory': False,
+    'add_bands': False,
+    'add_chgcar': False,
+    'add_dos': False,
+    'add_kpoints': False,
+    'add_energies': False,
+    'add_misc': True,
+    'add_structure': False,
+    'add_projectors': False,
+    'add_born_charges': False,
+    'add_dielectrics': False,
+    'add_hessian': False,
+    'add_dynmat': False,
+    'add_wavecar': False,
+    'add_forces': False,
+    'add_stress': False,
+    'add_site_magnetization': False,
+    'store_energies_sc': False,
+}
+```
 ### `settings.py`
 ```
 FILE_PARSER_SETS = {
@@ -111,6 +134,6 @@ The items of `'quantities_to_parse'` are used to access the kyes of `PARSABLE_IT
 ## Variable names
 * `node_key` : `NODES.keys()`
 * `quantity_items` : `for quantity_key, quantity_dict in quantity_items.items()`
-* `quantity_name` : `quantity_dict['name']`
+* `quantity_name` : `quantity_dict['name']`, `add_xxxx` in `DEFAULT_OPTIONS`
 * `quantity_key` : `NODES[node_key]['quantities']`, `PARSABLE_ITEMS.keys()`, `quantity_dict['alternatives']`, `quantity_dict['prerequisites']`
 * `quantity_dict` : `PARSABLE_ITEMS[quantity_key]`
