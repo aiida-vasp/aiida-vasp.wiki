@@ -133,7 +133,8 @@ The items of `'quantities_to_parse'` are used to access the kyes of `PARSABLE_IT
 ```
 ## Variable names
 * `node_key` : `NODES.keys()`
+* `node_name` : `add_xxxx` in `DEFAULT_OPTIONS` (it seems this is not used anywhere.)
 * `quantity_items` : `for quantity_key, quantity_dict in quantity_items.items()`
-* `quantity_name` : `quantity_dict['name']`, `add_xxxx` in `DEFAULT_OPTIONS`
-* `quantity_key` : `NODES[node_key]['quantities']`, `PARSABLE_ITEMS.keys()`, `quantity_dict['alternatives']`, `quantity_dict['prerequisites']`
+* `quantity_name` : `quantity_dict['name']`, `NODES[node_key]['quantities']`
+* `quantity_key` : `PARSABLE_ITEMS.keys()`, `quantity_dict['alternatives']`, `quantity_dict['prerequisites']`
 * `quantity_dict` : `PARSABLE_ITEMS[quantity_key]`
