@@ -148,3 +148,4 @@ The items of `'quantities_to_parse'` are used to access the kyes of `PARSABLE_IT
 * Consider to remove `BaseParser` from file parser module.
 * Consider to not bring the exit codes along into the parsing and use another container for errors (say the `notifications` or a more general one) and then in say `parse` return one exit code that we define on the calculation, where we can for instance update the message and introduce text from the notification and return it.
 * Consider `get_quantity_from_input` etc. too check if there is use for it and change it to comply with the new standard.
+* Decide how to handle composed calculations utilizing different folders (say that VASP expects results or ejects results in different folders)
