@@ -137,3 +137,8 @@ The items of `'quantities_to_parse'` are used to access the kyes of `PARSABLE_IT
 * `quantity_name` : `quantity_dict['name']`, `NODES[node_key]['quantities']`
 * `quantity_key` : `PARSABLE_ITEMS.keys()`, `quantity_dict['alternatives']`, `quantity_dict['prerequisites']`
 * `quantity_dict` : `PARSABLE_ITEMS[quantity_key]`
+
+## Future extensions
+* In the original implementation we preloaded `OUTCAR` and `vasprun.xml` etc. Now the file parser is loaded for every quantity. We should consider preloading
+* In addition, we should consider to release memory when the file parser is no more needed (but the parser needs to continue with other file parsers)
+* `show_screening_steps` should possibly be integrated with the AiiDA debug settings etc.
