@@ -142,3 +142,4 @@ The items of `'quantities_to_parse'` are used to access the kyes of `PARSABLE_IT
 * In the original implementation we preloaded `OUTCAR` and `vasprun.xml` etc. Now the file parser is loaded for every quantity. We should consider preloading
 * In addition, we should consider to release memory when the file parser is no more needed (but the parser needs to continue with other file parsers)
 * `show_screening_steps` should possibly be integrated with the AiiDA debug settings etc.
+* Try to make the node composer concept more general, such that it is possible to have several dict nodes etc.
