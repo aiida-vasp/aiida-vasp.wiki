@@ -146,3 +146,5 @@ The items of `'quantities_to_parse'` are used to access the kyes of `PARSABLE_IT
 * `get_node_inputs_from_file_parser` is needed only for tests?
 * Consider to simplify the file parsers, e.g. the `init` stuff. In addition, see if we can move more into the `BaseFileParser` and make each file parser simpler.
 * Consider to remove `BaseParser` from file parser module.
+* Consider to not bring the exit codes along into the parsing and use another container for errors (say the `notifications` or a more general one) and then in say `parse` return one exit code that we define on the calculation, where we can for instance update the message and introduce text from the notification and return it.
+* Consider `get_quantity_from_input` etc. too check if there is use for it and change it to comply with the new standard.
