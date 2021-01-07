@@ -143,3 +143,6 @@ The items of `'quantities_to_parse'` are used to access the kyes of `PARSABLE_IT
 * In addition, we should consider to release memory when the file parser is no more needed (but the parser needs to continue with other file parsers)
 * `show_screening_steps` should possibly be integrated with the AiiDA debug settings etc.
 * Try to make the node composer concept more general, such that it is possible to have several dict nodes etc.
+* `get_node_inputs_from_file_parser` is needed only for tests?
+* Consider to simplify the file parsers, e.g. the `init` stuff. In addition, see if we can move more into the `BaseFileParser` and make each file parser simpler.
+* Consider to remove `BaseParser` from file parser module.
