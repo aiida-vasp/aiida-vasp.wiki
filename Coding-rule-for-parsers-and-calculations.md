@@ -1,4 +1,4 @@
-Here we write suggestions of coding rules that are not covered by python lint.
+Here I (A. Togo) write suggestions of coding rules that are not covered by python lint.
 
 ## Use protected instance variables (`self._myvariable`)
 
