@@ -8,7 +8,7 @@ Use of protected instance variables may not be very pythonic, but the code, espe
 
 Instance variables in class starts with underscore, e.g., `self._myvariable`. When we need to access this variable from outside of the class, we create the getter and setter by the decorators (`@property`, `@myvariable.setter`).
 
-## Do not do many jobs in `__init__` of classes
+## Do not do jobs in `__init__` of classes
 
 In `__init__` method, we try to keep doing minimum definitions. If we need to do some involved work in `__init__`, we can create another method such as `setup(self, ...)` and call it.
 
