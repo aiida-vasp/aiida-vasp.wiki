@@ -10,7 +10,7 @@ Instance variables in class starts with underscore, e.g., `self._myvariable`. Wh
 
 ## Do not do jobs in `__init__` of classes
 
-In `__init__` method, we try to keep doing minimum definitions. If we want to do some involved work in `__init__`, we can create another method such as `setup(self, ...)` and call it.
+In `__init__` method, we try to keep doing minimum definitions. If we want to do some involved work in `__init__`, we can create another public method such as `setup(self, ...)` and call it from outside.
 
 ## Do not use meta-programing techniques
 
@@ -19,3 +19,7 @@ Meta programing techniques are useful when we want to implement the code before 
 ## Name variables uniquely
 
 We must avoid using the same variable name for different meanings. In its nature of parsers and calculators, we can have similar objects, but when the detailed meaning or the type is different, we must use the different variable names. This is useful to search or replace words by text editors and greps. Similarly, we should use the same variable names for the same meaning objects.
+
+## Pass minimum variables to instantiate classes
+
+If possible, we should not modify the internal states of the passed container object to avoid side effects. But python is not the language for it. Passing a big container like a class instance to the other class is very convenient but dangerous. When the class is large and being inherited, it will be very tough to follow how and where the internal states of the container are modified. 
