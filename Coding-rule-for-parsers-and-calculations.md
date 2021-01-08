@@ -1,4 +1,4 @@
-Here I (A. Togo) write suggestions of coding rules for parsers and calculations.
+Here I (A. Togo) suggest some coding rules for parsers and calculations.
 
 ## Use protected instance variables (`self._myvariable`)
 
