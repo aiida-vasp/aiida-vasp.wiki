@@ -22,4 +22,12 @@ We must avoid using the same variable name for different meanings. In its nature
 
 ## Pass minimum variables to instantiate classes
 
-If possible, we should not modify the internal states of the passed container object to avoid side effects. But python is not the language for it. Passing a big container like a class instance to the other class is very convenient but dangerous. When the class is large and being inherited, it will be very tough to follow how and where the internal states of the container are modified. 
+If possible, we should not modify the internal states of the passed container object to avoid side effects. But python is not the language for it. Passing a big container like a class instance to the other class is very convenient but dangerous. When the class is large and being inherited, it will be very tough to follow how and where the internal states of the container are modified.
+
+## Do not keep unused code fragments
+
+The code fragments may be perhaps used in the future should not be kept in the shared branch. Other people can not understand it and then are mislead.
+
+## Better write comments in docstrings but not in lines
+
+Often the comments are not updated even after the codes are updated. This brings us logical conflicts. If possible, the code itself explains well. But when we want to write comments in some reason, it is better to write in docstring of the method. Then, we are required to extract the part where comments are required (i.e., non-intuitive from the code itself) to another method to write the docstring. With an appropriate name of the method, even if the number of lines is small, it is worth to do it.
