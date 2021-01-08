@@ -10,8 +10,12 @@ Instance variables in class starts with underscore, e.g., `self._myvariable`. Wh
 
 ## Do not do jobs in `__init__` of classes
 
-In `__init__` method, we try to keep doing minimum definitions. If we need to do some involved work in `__init__`, we can create another method such as `setup(self, ...)` and call it.
+In `__init__` method, we try to keep doing minimum definitions. If we want to do some involved work in `__init__`, we can create another method such as `setup(self, ...)` and call it.
 
 ## Do not use meta-programing techniques
 
 Meta programing techniques are useful when we want to implement the code before knowing what we want to implement exactly. But when the code grows, it makes very hard for newly coming developers to read and understand the written code. In principle, parsers and calculators should be able to be written straightforwardly. So we can avoid the meta-programing techniques as much as possible.
+
+## Name variables uniquely
+
+We must avoid using the same variable name for different meanings. In its nature of parsers and calculators, we can have similar objects, but when the detailed meaning or the type is different, we must use the different variable names. This is useful to search or replace words by text editors and greps. Similarly, we should use the same variable names for the same meaning objects.
