@@ -1,0 +1,1 @@
+When we need to use different VASP versions in top level workchains (say when doing restricted relaxations) we should define required inputs on those workchains in a `code` namespace as an input node.
