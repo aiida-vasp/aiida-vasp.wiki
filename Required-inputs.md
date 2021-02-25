@@ -1,0 +1,2 @@
+`VaspCalculation`:
+- `parameters` - We anyway need to create an `INCAR` file so requiring `parameters` makes sense. Also, if required, user need to submit an empty parameter set and then the user know they run with the default tags.
