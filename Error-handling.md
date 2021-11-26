@@ -15,6 +15,53 @@ Error handling that has been implemented by @zhubonan is great. The summary of h
 3. Along with (2), `Parser.parse` returns an exit code to `CalcJob`, and then `CalcJob.parse` returns an exit code to AiiDA. Note that exit codes of `Parser` are the same as those defined in the particular `CalcJob`, i.e., mostly `VaspCalculation` for us.
 
 ### VaspWorkChain
+
+This is a subclass of `BaseRestartWorkChain`. The behaviour can be described as:
+
+> run *restart* until `[0]` exit code is achieved for the underlying calculation
+
+A series *handlers* are implemented to act upon zero and non-zero codes, they are run in the descending order of their pre-defined *priority*.
+
+First, the return code of the `VaspCalculation` is checked:
+
+- If the return codee is zero:
+  - each handler is called in the order, respecting any filter of exit code. Some handler may choose only run for certain exit code.
+  - If no error is found, then the workchain will terminate with `[0]`.
+  - If any of the handler returns a `ProcessHandler` report, the calculation will be restarted
+  - If any of the handler returns a `ProcessHandler` report with an `ExitCode`, the workchain will be aborted. 
+
+- If the return code is non-zero:
+  - The rules are the same as above, except that:
+  - If no error is found, e.g. all handlers pass, then the workchain will be restarted with indentical inputs. After two successive restarts, the workchain will abort.
+
+The table below also summarise the behaviours:
+
+| VaspCalculation result | Handler report? | Handler  exit code | Action    |
+|------------------------|-----------------|--------------------|-----------|
+| Success                | yes             | == 0               | Restart   |
+| Success                | yes             | != 0               | Abort     |
+| Success                | No              | N/A                | Terminate |
+| Failed                 | yes             | == 0               | Restart   |
+| Failed                 | yes             | != 0               | Abort     |
+| Failed                 | No              | N/A                | Abort     |
+
+
+
+Thhe `run_status` output is critical as it contains diagonsis information for the workchain to decide what to do.
+
 1. `run_status` is obtained from `VaspCalculation`'s `outputs.misc` node.
 2. `BaseRestartWorkChain.inspect_process` initiates process handlers to analyze `VaspCalculation`'s results (mainly `run_status`) and decides if next iteration will be performed. See the details about `process_handler` function in aiida-core.
-2. Expose outputs of `VaspCalculation` to `VaspWorkChain`.
+2. Expose outputs of `VaspCalculation` to `VaspWorkChain`, if the calculation succeeded, or `handler_always_attach_outputs` is enabled.
+
+
+Handlers can be turnned on/off using `handler_overrides` input:
+
+```python
+builder.handler_overrides = Dict(dict={#
+    "handler_always_attach_outputs": True,  # Attach the output, even if the workchain is aborted 
+    "handler_electronic_conv": False,       # Do not handle electronic convergence failures
+    "handler_ionic_conv_enhanced": Tre,     # Turn on enhance handling - this hanlder is untested
+
+    }
+)
+```
