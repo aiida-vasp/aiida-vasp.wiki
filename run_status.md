@@ -11,4 +11,4 @@ This works as follows (as far as I understood):
 
 ## Calculation
 1. `CalcJob` invokes the VASP parser (`parse` method) and the VASP parser returns an exit code. Note that exit codes of `Parser` are the same as those defined in the particular `CalcJob`, i.e., `VaspCalculation` for us.
-2. `CalcJob` attaches the returned nodes to its output port.
+2. `CalcJob` attaches the returned nodes from `Parser` to its output port.
