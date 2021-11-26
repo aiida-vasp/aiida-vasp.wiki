@@ -12,8 +12,9 @@ This works as follows (as far as I understood):
 ## VaspCalculation
 1. AiiDA invokes `Parser.parse` method through `CalcJob.parse` method.
 2. `CalcJob` attaches the nodes returned from `Parser` to its output port. Therefore, `misc` is stored here.
-3. Along with (2), `Parser.parse` returns an exit code to `CalcJob`, and then `CalcJob.parse` returns an exit code to AiiDA. Note that exit codes of `Parser` are the same as those defined in the particular `CalcJob`, i.e., `VaspCalculation` for us.
+3. Along with (2), `Parser.parse` returns an exit code to `CalcJob`, and then `CalcJob.parse` returns an exit code to AiiDA. Note that exit codes of `Parser` are the same as those defined in the particular `CalcJob`, i.e., mostly `VaspCalculation` for us.
 
 ## VaspWorkChain
-1. Expose outputs of `VaspCalculation` to `VaspWorkChain`.
-1. `run_status` is obtained from `misc` node.
+1. `run_status` is obtained from `VaspCalculation`'s `outputs.misc` node.
+2. `BaseRestartWorkChain.inspect_process` initiates process handlers to analyze `VaspCalculation`'s results (mainly `run_status`) and decides if next iteration will be performed.
+2. Expose outputs of `VaspCalculation` to `VaspWorkChain`.
