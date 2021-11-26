@@ -1,4 +1,4 @@
-Error handling that has been implemented by @zhubonan is great. The summary of his work is found at https://github.com/aiida-vasp/aiida-vasp/pull/473. The key information is `run_status` returned from particular file parsers. Currently `run_status` definition seems not centralized. 
+Error handling that has been implemented by @zhubonan is great. The summary of his work is found at https://github.com/aiida-vasp/aiida-vasp/pull/473. The key information is `run_status` returned from file parsers. Currently `run_status` definition seems not centralized. 
 
 ## How it works
 
