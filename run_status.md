@@ -1,6 +1,6 @@
-Error handling has been implemented by @zhubonan is great. The summary may be found at https://github.com/aiida-vasp/aiida-vasp/pull/473.
+Error handling that has been implemented by @zhubonan is great. The summary of his work is found at https://github.com/aiida-vasp/aiida-vasp/pull/473.
 
-This works as follows (as far as I understood):
+How it works currently is presented below.
 
 ## VaspParser
 1. If `misc` node is going to be attached to outputs, `run_status` is registered to be collected because it is in the list of `NODES['misc']['quantities']` (`ParserSettings`). Since The `misc` node must be attached in our definition, `run_status` should be collected always.
