@@ -1,0 +1,12 @@
+Error handling has been implemented by @zhubonan is great. The summary may be found at https://github.com/aiida-vasp/aiida-vasp/pull/473.
+
+This works as follows (as far as I understood):
+
+## Parser
+1. `run_status` is registered to be collected because it is in the list of `NODES['misc']['quantities']` (`ParserSettings`). `misc` must be attached to output as our definition, `run_status` should be collected always.
+2. Following `quantity_names_to_parse`, each particular parser (e.g., `vasprun.py`) collects values from the attributes of itself. Most of VASP raw values are stored in `self` and accessible via the attributes. Those raw values are parsed by the corresponding parsevasp class. `DEFAULT_OPTIONS['quantities_to_parse']` in the particular parser module (i.e., `.py` file) seems not to be used in general.
+3. Because of (2), each particular parser (e.g., `vasprun.py`) returns `run_status` dict as an attribute (via `get_quantity(quantity_key)`).
+4. The `run_status` dict is put in `misc` node composed (`node_composer.get_node_composer_inputs` and `self.out`) because `run_status` is in the list of `NODES['misc']['quantities']`.
+5. The `misc` node is stored in `self._outputs` dict (of `Parser`).
+
+## Calculation
