@@ -16,5 +16,5 @@ Error handling that has been implemented by @zhubonan is great. The summary of h
 
 ### VaspWorkChain
 1. `run_status` is obtained from `VaspCalculation`'s `outputs.misc` node.
-2. `BaseRestartWorkChain.inspect_process` initiates process handlers to analyze `VaspCalculation`'s results (mainly `run_status`) and decides if next iteration will be performed.
+2. `BaseRestartWorkChain.inspect_process` initiates process handlers to analyze `VaspCalculation`'s results (mainly `run_status`) and decides if next iteration will be performed. See the details about `process_handler` function in aiida-core.
 2. Expose outputs of `VaspCalculation` to `VaspWorkChain`.
