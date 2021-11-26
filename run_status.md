@@ -10,4 +10,4 @@ This works as follows (as far as I understood):
 5. The `misc` node is put in `self._outputs` dict of `Parser`.
 
 ## Calculation
-1. `CalcJob` invokes the VASP parser (`.parse()` method) and attaches nodes to output port and the VASP parser returns exit code.
+1. `CalcJob` invokes the VASP parser (`parse` method) and the VASP parser returns exit code. `CalcJob` attaches the returned nodes to its output port.
