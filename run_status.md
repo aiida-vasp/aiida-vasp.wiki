@@ -10,5 +10,6 @@ This works as follows (as far as I understood):
 5. The `misc` node is put in `self._outputs` dict of `Parser`.
 
 ## Calculation
-1. AiiDA invokes `Parser.parse` method through `CalcJob.parse` method . The VASP parser returns an exit code. Note that exit codes of `Parser` are the same as those defined in the particular `CalcJob`, i.e., `VaspCalculation` for us.
-2. `CalcJob` attaches the returned nodes from `Parser` to its output port.
+1. AiiDA invokes `Parser.parse` method through `CalcJob.parse` method.
+2. `CalcJob` attaches the nodes returned from `Parser` to its output port.
+3. Along with (2), `Parser.parse` returns an exit code, and then `CalcJob.parse` returns an exit code to AiiDA. Note that exit codes of `Parser` are the same as those defined in the particular `CalcJob`, i.e., `VaspCalculation` for us.
