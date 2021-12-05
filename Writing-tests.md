@@ -8,6 +8,12 @@ Tests are written using pytest.
 
 ## Pytest fixtures
 
+### Location
+
+`aiida_vasp.utils.fixtures`
+
+### `mock_vasp`
+
 ### `fresh_aiida_env`
 
 This is used like `@pytest.mark.usefixtures('fresh_aiida_env')`. This fixture gets `aiida_profile` fixture by `fresh_aiida_env(aiida_profile)`. The job of `fresh_aiida_env` is to reset aiida-profile DB after using it.
