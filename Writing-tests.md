@@ -14,7 +14,7 @@ Tests are written using pytest.
 
 ### `mock_vasp`
 
-`mock_vasp` is a mock of aiida `code` of VASP. The details may be found at `aiida_vasp.utils.fixtures.data::_mock_vasp`. Shortly, `_mock_vasp` returns an aiida-vasp `vasp.vasp` plugin `code`. In the returned `code`, the path to the `mock-vasp` command is set as the "Remote absolute path".
+`mock_vasp` is a mock of aiida `code` of VASP. The details may be found at `aiida_vasp.utils.fixtures.data::_mock_vasp`. Shortly, `_mock_vasp` returns an aiida-vasp `vasp.vasp` plugin `code`. In the returned `code`, the path to `mock-vasp` command is set as the "Remote absolute path". The `mock-vasp` command (`aiida_vasp.commands.mock_vasp::mock_vasp` -> `@click.command('mock-vasp')`) is installed in the process of installation of aiida-vasp.
 
 ### `fresh_aiida_env`
 
