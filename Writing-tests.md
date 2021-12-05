@@ -14,6 +14,8 @@ Tests are written using pytest.
 
 ### `mock_vasp`
 
+`mock_vasp` is a mock of aiida `code` of VASP. The details may be found at `aiida_vasp.utils.fixtures.data::_mock_vasp`. Shortly, `_mock_vasp` returns an aiida-vasp `vasp.vasp` plugin `code`. In the returned `code`, the path to the `mock-vasp` command is set as the "Remote absolute path".
+
 ### `fresh_aiida_env`
 
 This is used like `@pytest.mark.usefixtures('fresh_aiida_env')`. This fixture gets `aiida_profile` fixture by `fresh_aiida_env(aiida_profile)`. The job of `fresh_aiida_env` is to reset aiida-profile DB after using it.
