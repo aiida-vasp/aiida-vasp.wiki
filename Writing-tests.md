@@ -10,4 +10,4 @@ Tests are written using pytest.
 
 ### `fresh_aiida_env`
 
-This is used like `@pytest.mark.usefixtures('fresh_aiida_env')`. This fixture gets `aiida_profile` fixture by `fresh_aiida_env(aiida_profile)`. `fresh_aiida_env`'s job is to reset DB of `aiida_profile` after using it.
+This is used like `@pytest.mark.usefixtures('fresh_aiida_env')`. This fixture gets `aiida_profile` fixture by `fresh_aiida_env(aiida_profile)`. The job of `fresh_aiida_env` is to reset aiida-profile DB after using it.
