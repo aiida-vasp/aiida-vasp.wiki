@@ -1,6 +1,6 @@
 Tests are written using pytest.
 
-## How it is working
+## aiida-vasp pytest infrastructure
 
 ### Automatic set-up of a temporary aiida-profile.
 
