@@ -25,6 +25,12 @@ Location:
 * `aiida_vasp.utils.fixtures`
 * `aiida_vasp.parsers.tests.test_vasp_parser`
 
+Some important fixtures are shown below shortly.
+
+### `calc_with_retrieved`
+
+A function that returns `VaspCalculation` node.
+
 ### `vasp_parser_with_test`
 
-Returns `VaspParser` instance with the node given by the fixture `calc_with_retrieved`.
+`VaspParser` instance with the node given by the fixture `calc_with_retrieved`.
