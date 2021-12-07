@@ -22,5 +22,5 @@ Additional information about click:
 
 ### Location
 
-`aiida_vasp.utils.fixtures`
-
+* `aiida_vasp.utils.fixtures`
+* `aiida_vasp.parsers.tests.test_vasp_parser`
