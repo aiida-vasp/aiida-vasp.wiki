@@ -29,7 +29,7 @@ Some important fixtures are shown below shortly.
 
 ### `calc_with_retrieved`
 
-A function that returns `VaspCalculation` node.
+A function that returns `VaspCalculation` node. More specifically, this function gets a file path and input `settings`, stores them in temporary DB, and returns the node.
 
 ### `vasp_parser_with_test`
 
