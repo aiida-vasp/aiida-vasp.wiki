@@ -29,8 +29,8 @@ Some important fixtures are shown below shortly.
 
 ### `calc_with_retrieved`
 
-A function that returns `VaspCalculation` node. More specifically, this function gets a file path (`FolderData`) and input `settings` (`Dict`), stores them in temporary DB, makes them linked to the node, and finally returns the node.
+A function that returns `VaspCalculation` node. More specifically, this function gets a folder path (`FolderData`) and input `settings` (`Dict`), stores them in temporary DB, makes them linked to the node, and finally returns the node.
 
 ### `vasp_parser_with_test`
 
-`VaspParser` instance with the node given by the fixture `calc_with_retrieved`.
+`VaspParser` instance with the node given by the fixture `calc_with_retrieved`. The folder path and `settings` are set in `_get_vasp_parser(calc_with_retrieved)`.
