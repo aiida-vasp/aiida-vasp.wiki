@@ -20,7 +20,11 @@ Additional information about click:
 
 ## Pytest fixtures
 
-### Location
+Location:
 
 * `aiida_vasp.utils.fixtures`
 * `aiida_vasp.parsers.tests.test_vasp_parser`
+
+### `vasp_parser_with_test`
+
+Returns `VaspParser` instance with the node given by the fixture `calc_with_retrieved`.
