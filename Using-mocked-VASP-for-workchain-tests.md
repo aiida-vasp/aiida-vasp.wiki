@@ -1,3 +1,5 @@
+## Introduction
+
 Constructing workchain tests is a pain, usually the actual calculations have to be run to test the correctness of workflow. This cannot be done on typicaly online CI tests due to licensing issues. Even if it is possible, such tests would be very slow to complete.
 
 Instead, this plugin has implemented a mock code that simulates actual VASP code that runs the calculations. The **mock-vasp** command will try to match input files with existing output files living in a repository, based on the hashes generated from the contents of `INCAR`, `KPOINTS`, `POSCAR` files. For backward compatibility, it can also match existing results based on the name of the system provided in the POSCAR (disabled in **mock-vasp-strict** executable). However, this should not be used except for the very simply cases. 
